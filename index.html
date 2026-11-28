@@ -1,456 +1,1229 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Expresso Team Charter for CIS 5040 - Human-Centered Design">
-<title>Expresso Team | Team Charter</title>
-<style> 
-:root {
-  --burgundy:#681D32;--burgundy-dark:#461221;--blush:#F3D7DB;
-  --blush-light:#FAECEE;--ivory:#FFF9EF;--paper:#FFFDF8;
-  --ink:#271B1E;--muted:#705F63;--border:rgba(104,29,50,.16);
-  --shadow:0 18px 50px rgba(70,18,33,.10);--radius:24px;
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Expresso Team Charter for CIS 5040 - Human-Centered Design">
+  <title>Expresso Team | Team Charter</title>
+
+  <style>
+    /* =========================================================
+       EXPRESSO TEAM CHARTER
+       Edit colors here to quickly update the visual theme.
+       ========================================================= */
+    :root {
+      --burgundy: #681D32;
+      --burgundy-dark: #461221;
+      --blush: #F3D7DB;
+      --blush-light: #FAECEE;
+      --ivory: #FFF9EF;
+      --paper: #FFFDF8;
+      --ink: #271B1E;
+      --muted: #705F63;
+      --border: rgba(104, 29, 50, 0.16);
+      --shadow: 0 18px 50px rgba(70, 18, 33, 0.10);
+      --radius: 24px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 92px;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+  radial-gradient(circle at 12% 5%, rgba(243,215,219,.72), transparent 28rem),
+  #FFFEFC;
+      font-family: "Lato", "Segoe UI", Arial, sans-serif;
+      line-height: 1.65;
+    }
+
+    h1, h2, h3, .brand, .eyebrow, .stat {
+      font-family: "Space Grotesk", "Avenir Next", "Segoe UI", Arial, sans-serif;
+    }
+
+    a { color: inherit; }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background:#EED0D4;
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(243, 215, 219, 0.25);
+    }
+
+    .nav {
+      width: min(1120px, calc(100% - 32px));
+      min-height: 70px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--ivory);
+      text-shadow: 0 1px 3px rgba(70, 18, 33, 0.45);      
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+  display: flex;
+  flex: 1;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:92px}
-body{
-  margin:0;color:var(--ink);
-  background:radial-gradient(circle at 12% 5%,rgba(243,215,219,.72),transparent 28rem),#FFFEFC;
-  font-family:"Lato","Segoe UI",Arial,sans-serif;line-height:1.65
+    .nav-links a {
+      text-decoration: none;
+      font-size: .88rem;
+      font-weight: 700;
+      color: var(--ivory);
+      text-shadow: 0 1px 3px rgba(70, 18, 33, 0.35);
+      background: rgba(104, 29, 50, 0.08);      
+      padding: 8px 10px;
+      border-radius: 999px;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--burgundy);
+      background: var(--blush);
+      outline: none;
+    }
+
+    main {
+      width: min(1120px, calc(100% - 32px));
+      margin: auto;
+    }
+
+    .hero {
+      min-height: 590px;
+      display: grid;
+      grid-template-columns: 1.35fr .65fr;
+      align-items: center;
+      gap: 48px;
+      padding: 76px 0 64px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 18px;
+      color: var(--burgundy);
+      font-size: .82rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 760px;
+      margin: 0;
+      color: #2B2526;      
+      font-size: clamp(3.5rem, 9vw, 7.4rem);
+      line-height: .92;
+      letter-spacing: -.065em;
+    }
+
+    .hero-copy {
+      max-width: 640px;
+      margin: 28px 0 0;
+      font-size: clamp(1.05rem, 2vw, 1.3rem);
+      color: var(--muted);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 28px;
+    }
+
+    .pill {
+      padding: 9px 14px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: rgba(255,255,255,.48);
+      color: var(--burgundy-dark);
+      font-size: .9rem;
+      font-weight: 700;
+    }
+
+    
+        .coffee-mark {
+      width: min(290px, 72vw);
+      aspect-ratio: 1;
+      margin: auto;
+      display: block;
+      object-fit: cover;
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .section {
+      padding: 36px 0 64px;
+    }
+
+    .section-heading {
+      display: grid;
+      grid-template-columns: 170px 1fr;
+      gap: 28px;
+      align-items: baseline;
+      margin-bottom: 24px;
+    }
+
+    .section-number {
+      color: var(--burgundy);
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      font-size: .78rem;
+    }
+
+    h2 {
+      margin: 0;
+      color: #2B2526;
+      font-size: clamp(2rem, 5vw, 3.6rem);
+      line-height: 1;
+      letter-spacing: -.045em;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      padding: 28px;
+      background: rgba(255, 253, 248, .88);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: 0 8px 28px rgba(70,18,33,.045);
+    }
+
+    .card.wide { grid-column: 1 / -1; }
+
+    h3 {
+      margin: 0 0 10px;
+      color: #2B2526;
+      font-size: 1rem;
+      letter-spacing: -.015em;
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 1.03rem;
+    }
+
+    .member-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .member {
+      min-height: 150px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--burgundy);
+      color: var(--ivory);
+      border-radius: 22px;
+    }
+
+    .member strong {
+      font-family: "Space Grotesk", "Segoe UI", sans-serif;
+      font-size: 1.35rem;
+    }
+
+    .member span {
+      font-size: .9rem;
+      color: var(--blush);
+      overflow-wrap: anywhere;
+    }
+
+.persona-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 20px;
 }
-h1,h2,h3,.brand,.eyebrow,.stat{font-family:"Space Grotesk","Avenir Next","Segoe UI",Arial,sans-serif}
-a{color:inherit}
-.site-header{position:sticky;top:0;z-index:10;background:#EED0D4;backdrop-filter:blur(16px);border-bottom:1px solid rgba(243,215,219,.25)}
-.nav{width:min(1120px,calc(100% - 32px));min-height:70px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.brand{font-weight:800;letter-spacing:-.03em;color:var(--ivory);text-shadow:0 1px 3px rgba(70,18,33,.45);text-decoration:none;white-space:nowrap}
-.nav-links{display:flex;flex:1;gap:8px;flex-wrap:wrap;justify-content:center}
-.nav-links a{text-decoration:none;font-size:.88rem;font-weight:700;color:var(--ivory);text-shadow:0 1px 3px rgba(70,18,33,.35);background:rgba(104,29,50,.08);padding:8px 10px;border-radius:999px}
-.nav-links a:hover,.nav-links a:focus-visible{color:var(--burgundy);background:var(--blush);outline:none}
-main{width:min(1120px,calc(100% - 32px));margin:auto}
-.hero{min-height:590px;display:grid;grid-template-columns:1.35fr .65fr;align-items:center;gap:48px;padding:76px 0 64px}
-.eyebrow{display:inline-block;margin-bottom:18px;color:var(--burgundy);font-size:.82rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
-h1{max-width:760px;margin:0;color:#2B2526;font-size:clamp(3.5rem,9vw,7.4rem);line-height:.92;letter-spacing:-.065em}
-.hero-copy{max-width:640px;margin:28px 0 0;font-size:clamp(1.05rem,2vw,1.3rem);color:var(--muted)}
-.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
-.pill{padding:9px 14px;border:1px solid var(--border);border-radius:999px;background:rgba(255,255,255,.48);color:var(--burgundy-dark);font-size:.9rem;font-weight:700}
-.coffee-mark{width:min(290px,72vw);aspect-ratio:1;margin:auto;display:block;object-fit:cover;border-radius:28px;box-shadow:var(--shadow)}
-.section{padding:36px 0 64px}
-.section-heading{display:grid;grid-template-columns:170px 1fr;gap:28px;align-items:baseline;margin-bottom:24px}
-.section-number{color:var(--burgundy);font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:.78rem}
-h2{margin:0;color:#2B2526;font-size:clamp(2rem,5vw,3.6rem);line-height:1;letter-spacing:-.045em}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.card{padding:28px;background:rgba(255,253,248,.88);border:1px solid var(--border);border-radius:var(--radius);box-shadow:0 8px 28px rgba(70,18,33,.045)}
-.card.wide{grid-column:1/-1}
-h3{margin:0 0 10px;color:#2B2526;font-size:1rem;letter-spacing:-.015em}
-.card p{margin:0;font-size:1.03rem}
-.card p+p{margin-top:14px}
-.member-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.member{min-height:120px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;background:var(--burgundy);color:var(--ivory);border-radius:22px}
-.member strong{font-family:"Space Grotesk","Segoe UI",sans-serif;font-size:1.35rem}
-.persona-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
-.persona-card{padding:22px;background:var(--blush-light);border:1px solid var(--border);border-radius:20px}
-.persona-card:nth-child(2){background:var(--ivory)}
-.persona-card:nth-child(3){background:#F8E4E7}
-.persona-card strong{display:block;margin-bottom:6px;color:var(--burgundy);font-family:"Space Grotesk","Segoe UI",sans-serif;font-size:1.35rem}
-.persona-card span{display:block;margin-bottom:12px;color:var(--burgundy-dark);font-weight:800}
-.persona-card p,.persona-card li{color:var(--muted);font-size:.95rem}
-.persona-card h3{margin-top:18px}
-.accent{background:#F8E4E7;border-color:transparent}
-.charter-item{border-top:1px solid var(--border)}
-.charter-item summary{padding:16px 4px;color:var(--burgundy);font-weight:800;cursor:pointer}
-.charter-content{padding:0 4px 18px}
-.charter-content p{margin:0 0 12px}
-.process-map-scroll{overflow-x:auto;border:1px solid var(--border);border-radius:16px;background:white}
-.process-map-image{display:block;width:100%;height:auto}
-.process-map-note{margin-top:12px!important;color:var(--muted);font-size:.9rem!important}
-.sidoh-project-card{overflow:hidden;padding:0}
-.sidoh-project-preview{display:block;overflow:hidden;background:#f7f1e8;border-bottom:1px solid var(--border)}
-.sidoh-project-preview svg{display:block;width:100%;height:auto;transition:transform 220ms ease}
-.sidoh-project-preview:hover svg,.sidoh-project-preview:focus-visible svg{transform:scale(1.025)}
-.sidoh-project-copy{padding:26px 28px 30px}
-.sidoh-project-copy p{margin:0 0 20px;color:var(--muted)}
-.sidoh-open-link{display:inline-flex;align-items:center;gap:9px;padding:10px 16px;border-radius:999px;background:var(--burgundy);color:var(--ivory);font-weight:800;text-decoration:none}
-.sidoh-open-link:hover,.sidoh-open-link:focus-visible{background:var(--burgundy-dark);outline:3px solid var(--blush);outline-offset:3px}
-#weekly-status-reports .report-tabs{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 18px;border-bottom:1px solid var(--border)}
-#weekly-status-reports .report-tab{appearance:none;border:1px solid var(--border);border-bottom:0;border-radius:12px 12px 0 0;padding:11px 20px;background:var(--ivory);color:var(--burgundy);font:inherit;font-weight:700;cursor:pointer}
-#weekly-status-reports .report-tab[aria-selected="true"]{background:var(--burgundy);color:var(--ivory)}
-#weekly-status-reports .report-tab:focus-visible{outline:3px solid var(--burgundy);outline-offset:3px}
-#weekly-status-reports .report-panel[hidden]{display:none}
-#weekly-status-reports .report-meta{display:flex;flex-wrap:wrap;gap:24px;margin:8px 0 18px}
-#weekly-status-reports .report-meta-card{flex:0 1 44%;min-width:230px;padding:16px 26px;background:var(--ivory);border:1px solid var(--border);border-radius:16px}
-.change-log-card{background:rgba(255,253,248,.92)}
-.change-log-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-bottom:22px;padding:18px 20px;border-radius:18px;background:var(--blush-light);border:1px solid var(--border)}
-.change-log-top strong{color:var(--burgundy)}
-.change-log-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.change-log-item{padding:20px;border-radius:18px;background:#fff;border:1px solid var(--border)}
-.change-log-item h3{color:var(--burgundy);margin-bottom:8px}
-.change-log-item p{color:var(--muted)}
-.change-log-item ul{margin:8px 0 0;padding-left:22px}
-.change-log-item li{margin:5px 0}
-.change-log-item.highlight{background:#F8E4E7}
-.closing{margin:22px 0 76px;padding:clamp(34px,7vw,70px);color:var(--ivory);background:var(--burgundy-dark);border-radius:32px}
-.closing .eyebrow{color:var(--blush)}
-.closing h2{color:var(--ivory)}
-.closing .grid{margin-top:28px}
-.closing .card{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14);box-shadow:none}
-.closing h3{color:var(--blush)}
-.closing p{color:var(--ivory)}
-footer{padding:0 0 42px;text-align:center;color:var(--muted);font-size:.85rem}
-@media(max-width:820px){
-  .nav{padding:12px 0;align-items:flex-start}
-  .nav-links{display:none}
-  .hero{min-height:auto;grid-template-columns:1fr;padding-top:58px}
-  .coffee-mark{width:190px;margin:12px 0 0}
-  .section-heading{grid-template-columns:1fr;gap:6px}
-  .member-grid{grid-template-columns:repeat(2,1fr)}
-  .persona-grid{grid-template-columns:1fr}
+
+.persona-card {
+  min-height: 170px;
+  padding: 22px;
+  background: var(--blush-light);
+  border: 1px solid var(--border);
+  border-radius: 20px;
 }
-@media(max-width:560px){
-  main,.nav{width:min(100% - 24px,1120px)}
-  .grid,.member-grid,.change-log-grid{grid-template-columns:1fr}
-  .card.wide{grid-column:auto}
-  .hero{gap:34px}
-  .coffee-mark{width:150px}
-  .card{padding:22px}
-  #weekly-status-reports .report-meta-card{flex-basis:100%}
+
+.persona-card strong {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--burgundy);
+  font-family: "Space Grotesk", "Segoe UI", sans-serif;
+  font-size: 1.35rem;
 }
-@media(max-width:700px){.process-map-image{width:1100px;max-width:none}}
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .sidoh-project-preview svg{transition:none}
+
+.persona-card span {
+  display: block;
+  margin-bottom: 12px;
+  color: var(--burgundy-dark);
+  font-weight: 800;
 }
-</style>
-</head>
-<body>
-<header class="site-header">
-<nav class="nav" aria-label="Main navigation">
-<a class="brand" href="#top">Expresso Team</a>
-<div class="nav-links">
-<a href="#top">Home</a><a href="#client-overview">Client Overview</a>
-<a href="#goal-scope">Goal &amp; Scope</a><a href="#client-interview">Client Interview</a>
-<a href="#process-map">Process Map</a><a href="#sidoh-personas">Sidoh Team Personas</a>
-<a href="#prototype">Prototype</a><a href="#identity">Team Charter</a>
-<a href="#weekly-status-reports">Weekly Status Reports</a><a href="#change-log">Change Log</a>
-</div>
-</nav>
-</header>
 
-<main id="top">
-<section class="hero" aria-labelledby="page-title">
-<div>
-<span class="eyebrow">CIS 5040 · Human-Centered Design</span>
-<h1 id="page-title">Expresso<br>Team</h1>
-<p class="hero-copy">Expresso Team — a clear record of our shared purpose, communication, working agreements, conflict resolution, and measures of success.</p>
-<div class="hero-meta"><span class="pill">September 3, 2026</span><span class="pill">Coffee Shop Project</span></div>
-</div>
-<img class="coffee-mark" src="coffee-cup.jpg" alt="Latte art in a white coffee cup">
-</section>
+.persona-card p {
+  color: var(--muted);
+  font-size: .95rem;
+}
 
-<section class="section" id="client-overview">
-<div class="section-heading"><span class="section-number">Client Overview</span><h2>Meet our client.</h2></div>
-<div class="grid"><article class="card wide">
-<h3>Mark Garcia · Owner of Sidoh Cafe</h3>
-<p>Mark is exploring opportunities for future growth. He uses research about local communities, demographics, nearby coffee shops, and customer preferences to understand where a new location could succeed.</p>
-<h3 style="margin-top:22px;">Community and marketing</h3>
-<p>Sidoh Cafe has collaborated with local influencers and running club leaders, and Mark is open to more community partnerships. He is interested in promoting the business through both digital channels and traditional methods, and in highlighting local artists, vendors, and entrepreneurs.</p>
-</article></div>
-</section>
+.persona-card:nth-child(2) {
+  background: var(--ivory);
+}
 
-<section class="section" id="goal-scope">
-<div class="section-heading"><span class="section-number">Goal &amp; Scope</span><h2>Project Goal and Scope.</h2></div>
-<div class="grid">
-<article class="card accent"><h3>Goal</h3><p>Use demographic and community data to identify potential areas where a new coffee shop could be successful, while building community connections, developing partnerships, and using digital and traditional marketing to promote the business.</p></article>
-<article class="card"><h3>Out of Scope</h3><ul>
-<li>Choosing the final location for Sidoh Cafe’s expansion.</li>
-<li>Managing the business’s ongoing marketing or advertising after the project ends.</li>
-<li>Running day-to-day coffee shop operations, such as inventory, stocking shelves, or handling customer transactions.</li>
-</ul></article>
-</div>
-</section>
+.persona-card:nth-child(3) {
+  background: #F8E4E7;
+} 
 
-<section class="section" id="client-interview">
-<div class="section-heading"><span class="section-number">Client Interview</span><h2>Client Interview: Key Insights</h2></div>
-<div class="grid"><article class="card wide">
-<h3>September 19, 2026 · Mark Garcia, Owner of Sidoh Cafe</h3>
-<p>Mark researches local demographics, nearby coffee shops, and customer preferences to find promising areas for future growth.</p>
-<p>He has partnered with local influencers and running club leaders, and is open to more community partnerships. He also wants to highlight local artists, vendors, and entrepreneurs, using both digital marketing and flyers to promote the cafe.</p>
-</article></div>
-</section>
-
-<section class="section" id="process-map">
-<div class="section-heading"><span class="section-number">Process Map</span><h2>Finding new coffee shops.</h2></div>
-<div class="grid"><article class="card wide">
-<p class="process-map-note" style="margin:0 0 18px!important;">Our process for finding coffee shops in the Los Angeles area, evaluating potential wholesale customers, reaching out, and recording each result.</p>
-<div class="process-map-scroll" tabindex="0" role="region" aria-label="Process map. Scroll horizontally to view the full diagram.">
-<a href="process-map.jpg" target="_blank" rel="noopener"><img class="process-map-image" src="process-map.jpg" alt="Process for researching coffee shops, collecting business information, evaluating potential customers, reaching out, following up, and recording each result."></a>
-</div>
-<p class="process-map-note">On a small screen, scroll sideways to see the full map. Select the map to open the full-size image.</p>
-</article></div>
-</section>
-
-<section class="section" id="sidoh-personas">
-<div class="section-heading"><span class="section-number">Sidoh Cafe</span><h2>Sidoh Team Personas</h2></div>
-<article class="card">
-<h3>Meet the people behind the cafe.</h3><p>Three personas representing members of the Sidoh Cafe team.</p>
-<div class="persona-grid">
-<article class="persona-card">
-<strong>Sandy</strong><span>Store Supervisor</span><p>Sandy oversees the store and its day-to-day operations.</p>
-<h3>Role / Context</h3><p>She tracks inventory deliveries and checks that service and business operations keep running smoothly.</p>
-<h3>Goals</h3><ul><li>Account for inventory truck deliveries.</li><li>Maintain service for customers and the business.</li></ul>
-<h3>Frustrations</h3><ul><li>Deliveries arriving late or not arriving.</li><li>Equipment malfunctioning at a bad time.</li><li>Business slowing down.</li></ul>
-<h3>What Success Looks Like</h3><p>Every station runs smoothly and customers are happy with the service they receive. Sandy checks on the service and business to help keep operations stable.</p>
-</article>
-<article class="persona-card">
-<strong>Oscar</strong><span>Cashier</span><p>Oscar handles customer orders, payments, and the front counter.</p>
-<h3>Role / Context</h3><p>He serves customers at the counter and communicates orders to coworkers.</p>
-<h3>Goals</h3><ul><li>Take customer orders.</li><li>Provide customer service and handle payments.</li><li>Communicate orders to coworkers.</li></ul>
-<h3>Frustrations</h3><ul><li>A customer may be having a bad day and not be in the mood to interact.</li><li>The payment system may stop working, leaving cash as the available payment option.</li></ul>
-<h3>What Success Looks Like</h3><p>At the end of his shift, Oscar checks the register, restocks supplies, and cleans his station. He briefs the incoming cashier before finishing his shift.</p>
-</article>
-<article class="persona-card">
-<strong>Becky</strong><span>Barista / Customer Service</span><p>Becky prepares and serves orders while helping customers.</p>
-<h3>Role / Context</h3><p>She prepares orders, serves them to customers, and keeps her station stocked.</p>
-<h3>Goals</h3><ul><li>Prepare and serve customer orders.</li><li>Restock supplies for her station.</li><li>Provide customer service.</li></ul>
-<h3>Frustrations</h3><ul><li>Orders changing at the last minute.</li><li>Orders piling up.</li></ul>
-<h3>What Success Looks Like</h3><p>Orders are served on time, and customers enjoy what they receive. At the end of her shift, Becky cleans her station, briefs the next barista, and heads home.</p>
-</article>
-</div>
-</article>
-</section>
-
-<section class="section" id="prototype">
-<div class="section-heading"><span class="section-number">Prototype</span><h2>Sidoh Café Website</h2></div>
-<div class="grid"><article class="card wide sidoh-project-card">
-<a class="sidoh-project-preview" href="https://jhavard23-creator.github.io/sido-cafe/" target="_blank" rel="noopener noreferrer" aria-label="Open the Sidoh Café website">
-<svg viewBox="0 0 1200 560" role="img" aria-label="Preview of the Sidoh Café home page" xmlns="http://www.w3.org/2000/svg">
-<rect width="1200" height="560" fill="#f7f1e8"/><rect width="1200" height="66" fill="#211a1d"/>
-<text x="44" y="43" fill="#edc6ac" font-family="Georgia,serif" font-size="27">S</text>
-<text x="78" y="42" fill="#fffdf9" font-family="Georgia,serif" font-size="23">Sidoh Café</text>
-<g fill="#e5dcda" font-family="Arial,sans-serif" font-size="15"><text x="650" y="40">Home</text><text x="730" y="40">Who We Are</text><text x="855" y="40">Our Mission</text><text x="980" y="40">Products</text><text x="1070" y="40">Survey</text></g>
-<text x="90" y="150" fill="#6e3f54" font-family="Arial,sans-serif" font-size="14">A NEIGHBORHOOD CAFÉ FOR EVERY KIND OF DAY</text>
-<text x="86" y="247" fill="#211a1d" font-family="Georgia,serif" font-size="76">Welcome to</text>
-<text x="86" y="332" fill="#6e3f54" font-family="Georgia,serif" font-size="76" font-style="italic">Sidoh Café.</text>
-<text x="90" y="390" fill="#211a1d" font-family="Georgia,serif" font-size="27">Where coffee brings people together.</text>
-<text x="90" y="430" fill="#766d6d" font-family="Arial,sans-serif" font-size="17">Come in for your favorite cup, stay for the conversation.</text>
-<circle cx="880" cy="310" r="175" fill="#eddfd0"/>
-<path d="M765 270 Q765 250 790 250 H970 Q995 250 995 275 L980 375 Q975 410 940 410 H820 Q785 410 780 375 Z" fill="#fbf8f1" stroke="#795a54" stroke-width="6"/>
-<path d="M993 280 H1030 Q1070 280 1070 320 Q1070 360 995 355" fill="none" stroke="#795a54" stroke-width="13"/>
-<text x="880" y="355" text-anchor="middle" fill="#6e3f54" font-family="Georgia,serif" font-size="82">♡</text>
-<ellipse cx="882" cy="430" rx="190" ry="22" fill="#e8d5c9" stroke="#795a54" stroke-width="7"/>
-<rect y="536" width="1200" height="24" fill="#6e3f54"/>
-</svg>
-</a>
-<div class="sidoh-project-copy">
-<h3>Explore the Sidoh Café website</h3>
-<p>Visit the café site to explore its story, mission, menu, and a short customer survey.</p>
-<a class="sidoh-open-link" href="https://jhavard23-creator.github.io/sido-cafe/" target="_blank" rel="noopener noreferrer">Open Site <span aria-hidden="true">↗</span></a>
-</div>
-</article></div>
-</section>
-
-<section class="section" id="identity">
-<div class="section-heading"><span class="section-number">Team Charter</span><h2>How we work together.</h2></div>
-<div class="grid"><article class="card wide">
-<h3>01 · Team Identity</h3><h3>Meet the team.</h3>
-<div class="member-grid">
-<article class="member"><strong>Claire</strong></article><article class="member"><strong>John</strong></article>
-<article class="member"><strong>Kevin</strong></article><article class="member"><strong>Karen</strong></article>
-</div>
-<details class="charter-item" id="shared-purpose"><summary>02 · Shared Purpose</summary><div class="charter-content"><h3>What success looks like</h3><p>Good teamwork and communication, a good outcome, providing good service to the coffee shop, and gaining experience for our future jobs.</p></div></details>
-<details class="charter-item" id="communication"><summary>03 · Communication</summary><div class="charter-content"><h3>Platform</h3><p>Microsoft Teams and Messages, Discord.</p><h3>Response time</h3><p>10 hours max.</p><h3>Meetings</h3><p>Every Thursday before class.</p></div></details>
-<details class="charter-item" id="decision-making"><summary>04 · Decision-Making</summary><div class="charter-content"><h3>How decisions are made</h3><p>All of us together will agree.</p><h3>How disagreements are handled</h3><p>We will communicate and talk to each other.</p></div></details>
-<details class="charter-item" id="agreements"><summary>05 · Working Agreements</summary><div class="charter-content"><h3>Participation</h3><p>Everyone takes turns participating.</p><h3>Accountability</h3><p>We will have meetings to evaluate our progress.</p><h3>Deadlines</h3><p>We will schedule them and write them down.</p></div></details>
-<details class="charter-item" id="conflict"><summary>06 · Conflict Resolution</summary><div class="charter-content"><h3>Unresponsive teammate</h3><p>We will talk to them first, then talk to the professor.</p><h3>How concerns are raised</h3><p>We will send a message asking for help.</p><h3>When to involve the instructor</h3><p>Once a teammate refuses to cooperate.</p></div></details>
-<details class="charter-item" id="success"><summary>07 · Success Metrics</summary><div class="charter-content"><h3>What will make us proud</h3><p>We will be proud once we get a good grade and succeed with our project.</p><h3>Behaviors that define success</h3><p>Everyone is proud because they did their best.</p></div></details>
-</article></div>
-</section>
-
-<section class="section" id="weekly-status-reports" aria-labelledby="weekly-status-heading">
-<div class="section-heading"><span class="section-number">Team Progress</span><h2 id="weekly-status-heading">Weekly Status Reports</h2></div>
-<div class="grid"><article class="card wide">
-<h3>The Weekly Status Report</h3>
-<div class="report-tabs" role="tablist" aria-label="Select weekly status report">
-<button class="report-tab" id="report-tab-10" type="button" role="tab" aria-selected="true" aria-controls="report-panel-10" tabindex="0">Week 10</button>
-<button class="report-tab" id="report-tab-11" type="button" role="tab" aria-selected="false" aria-controls="report-panel-11" tabindex="-1">Week 11</button>
-<button class="report-tab" id="report-tab-12" type="button" role="tab" aria-selected="false" aria-controls="report-panel-12" tabindex="-1">Week 12</button>
-</div>
-
-<div class="report-panel" id="report-panel-10" role="tabpanel" aria-labelledby="report-tab-10">
-<div class="report-meta">
-<div class="report-meta-card"><p><strong style="color:var(--burgundy);">Reporting Period</strong><br>Week 10</p></div>
-<div class="report-meta-card"><p><strong style="color:var(--burgundy);">Report Author</strong><br>Claire</p></div>
-</div>
-<details class="charter-item" open><summary>Week 10 · Team report</summary><div class="charter-content">
-<p><strong>Project health:</strong> On track</p>
-<details class="charter-item"><summary>Project goal and executive summary</summary><div class="charter-content">
-<h3>Project goal</h3><p>Use demographic and community data to analyze potential areas where a new coffee shop could be successful. Build community connections and develop new partnerships. Use digital marketing, such as a website and social media, and traditional marketing, such as a flyer, to promote the business.</p>
-<h3>Executive summary</h3><p>The project is on track because we continue analyzing demographic and community data through surveys and interviews to identify promising areas for a new coffee shop. We are also developing the website, planning social media content, and creating a flyer to raise awareness of our client. After gathering enough customer responses and feedback, we will begin producing our marketing materials.</p>
-</div></details>
-<details class="charter-item"><summary>Accomplishments this week</summary><div class="charter-content"><ul><li>Surveyed local people for feedback and suggestions — Claire</li><li>Developed the website — John</li><li>Contacted the client with an update and gathered feedback — Karen</li><li>Planned social media content — Kevin</li></ul></div></details>
-<details class="charter-item"><summary>Plan for next week</summary><div class="charter-content"><ul><li>Interview customers at other local coffee shops about their preferences — Karen</li><li>Continue updating the survey questions — Claire</li><li>Improve the website design and menu — John</li><li>Draft a promotional flyer — Kevin</li></ul></div></details>
-<details class="charter-item"><summary>Client interactions</summary><div class="charter-content"><p>We met virtually on Saturday to discuss the survey results, the first draft of our social media and website content, and the client’s expectations for finding new coffee bean customers, including locations and shipping fees.</p></div></details>
-<details class="charter-item"><summary>Issues, Risks &amp; Blockers</summary><div class="charter-content"><h3>Risks</h3><p>Some local coffee shops are focusing on trendy drinks like matcha and juice instead of coffee. Others may already have long-term coffee bean suppliers that offer good delivery service and prices.</p><h3>Blockers</h3><p>None</p></div></details>
-<details class="charter-item"><summary>Design principles check-in</summary><div class="charter-content"><ol><li>✓ Design meaningful systems</li><li>✓ User-first design</li><li>✓ Remember the why</li><li>✓ Everything on the screen is intentional</li><li>✓ Accessibility as a foundation</li><li>✓ Look, presentation, and content</li><li>✓ Consistency</li><li>✓ Error prevention and recovery</li><li>✓ Creative exploration</li></ol></div></details>
-<details class="charter-item"><summary>Team reflection</summary><div class="charter-content"><p>We learned that to find a strong position in the market, we need to focus on what customers want and what benefits will help us stand out from competitors.</p></div></details>
-</div></details>
-</div>
-
-<div class="report-panel" id="report-panel-11" role="tabpanel" aria-labelledby="report-tab-11" hidden>
-<div class="report-meta">
-<div class="report-meta-card"><p><strong style="color:var(--burgundy);">Reporting Period</strong><br>Week 11</p></div>
-<div class="report-meta-card"><p><strong style="color:var(--burgundy);">Report Author</strong><br>Kevin Vega</p></div>
-</div>
-<details class="charter-item" open><summary>Week 11 · Team report</summary><div class="charter-content">
-<p><strong>Project health:</strong> On track</p>
-<details class="charter-item"><summary>Project goal and executive summary</summary><div class="charter-content">
-<h3>Project goal</h3><p>The goal is to use demographic and community data to analyze potential areas where a new coffee shop could be successful. Build community connections and develop new partnerships. Use digital marketing such as a website and social media and traditional marketing such as a flyer to promote the business.</p>
-<h3>Executive summary</h3><p>The project is on track. We are making sure the website and survey questions are updated as needed based on information we gather from coffee shops and local people. We will continue to find and gather data from the community and local coffee shops.</p>
-</div></details>
-<details class="charter-item"><summary>Accomplishments this week</summary><div class="charter-content"><ul><li>Updated the survey questions — Claire</li><li>Improved the website’s design and menu — John</li><li>Interviewed local coffee shops about their clients and preferences — Karen</li><li>Drafted a promotional flyer — Kevin</li></ul></div></details>
-<details class="charter-item"><summary>Plan for next week</summary><div class="charter-content"><ul><li>Contact the client with an update and get feedback — Karen</li><li>Continue updating the survey — Claire</li><li>Improve the website’s design and menu based on the SME activity — John</li><li>Gather data from locals and coffee shops for feedback and improvements — Kevin</li></ul></div></details>
-<details class="charter-item"><summary>Client interactions</summary><div class="charter-content"><p>None this week</p></div></details>
-<details class="charter-item"><summary>Issues, Risks &amp; Blockers</summary><div class="charter-content"><h3>Risks</h3><p>Some local coffee shops focus on trendy drinks like matcha and juice instead of coffee. Others may already have long-term coffee bean suppliers with good delivery service and prices.</p><h3>Blockers</h3><p>None</p></div></details>
-<details class="charter-item"><summary>Design principles check-in</summary><div class="charter-content"><ol><li>✓ Design meaningful systems</li><li>✓ User-first design</li><li>✓ Remember the why</li><li>✓ Everything on the screen is intentional</li><li>✓ Accessibility as a foundation</li><li>✓ Look, presentation, and content</li><li>✓ Consistency</li><li>✓ Error prevention and recovery</li><li>✓ Creative exploration</li></ol></div></details>
-<details class="charter-item"><summary>Team reflection</summary><div class="charter-content"><p>We learned to use other people’s opinions to help create what we think is good for the community. These suggestions help us create a website and survey that people can understand.</p></div></details>
-</div></details>
-</div>
-
-<div class="report-panel" id="report-panel-12" role="tabpanel" aria-labelledby="report-tab-12" hidden>
-<div class="report-meta">
-<div class="report-meta-card"><p><strong style="color:var(--burgundy);">Reporting Period</strong><br>Week 12</p></div>
-<div class="report-meta-card"><p><strong style="color:var(--burgundy);">Team Name</strong><br>Expresso Team</p></div>
-<div class="report-meta-card"><p><strong style="color:var(--burgundy);">Report Author</strong><br>Claire Nguyen</p></div>
-</div>
-<details class="charter-item" open><summary>Week 12 · Team report</summary><div class="charter-content">
-<p><strong>Project health:</strong> <span style="color:var(--burgundy);font-weight:800;">On Track</span></p>
-
-<details class="charter-item"><summary>Project goal and executive summary</summary><div class="charter-content">
-<h3>Project goal</h3>
-<p>The goal is to use demographic and community data to analyze potential areas where a new coffee shop could be successful. Build community connections and develop new partnerships. Use digital marketing such as a website and social media and traditional marketing such as a flyer to promote the business.</p>
-<h3>Executive summary</h3>
-<p>The project is on track. The website is being updated based on frequent feedback from the client. We are also continuing to update the survey results and promotional flyer.</p>
-</div></details>
-
-<details class="charter-item"><summary>Accomplishments this week</summary><div class="charter-content">
-<ul>
-<li>Updated the survey questions — Claire</li>
-<li>Improved the website’s design and menu — John</li>
-<li>Interviewed local coffee shops about their customers and preferences — Karen</li>
-<li>Drafted a promotional flyer — Kevin</li>
-</ul>
-</div></details>
-
-<details class="charter-item"><summary>Plan for next week</summary><div class="charter-content">
-<ul>
-<li>Contact the client with an update and get feedback — Karen</li>
-<li>Continue updating the survey — Claire</li>
-<li>Improve the website’s design and menu based on the SME activity — John</li>
-<li>Gather data from local residents and coffee shops for feedback and improvements — Kevin</li>
-</ul>
-</div></details>
-
-<details class="charter-item"><summary>Client interactions</summary><div class="charter-content">
-<p>None this week.</p>
-</div></details>
-
-<details class="charter-item"><summary>Issues, Risks &amp; Blockers</summary><div class="charter-content">
-<h3>Risks</h3>
-<p>Some local coffee shops are focusing on trendy drinks like matcha and juice instead of coffee. Others may already have long-term coffee bean suppliers that offer good delivery service and prices.</p>
-<h3>Blockers</h3>
-<p>None</p>
-</div></details>
-
-<details class="charter-item"><summary>Design principles check-in</summary><div class="charter-content">
-<ol>
-<li>✓ Design meaningful systems</li>
-<li>✓ User-first design</li>
-<li>✓ Remember the why</li>
-<li>✓ Everything on the screen is intentional</li>
-<li>✓ Accessibility as a foundation</li>
-<li>✓ Look, presentation, and content</li>
-<li>✓ Consistency</li>
-<li>✓ Error prevention and recovery</li>
-<li>✓ Creative exploration</li>
-</ol>
-</div></details>
-
-<details class="charter-item"><summary>Team reflection · What we learned</summary><div class="charter-content">
-<p>We learned that people's favorite drinks and preferences change frequently. Customers' expectations and requirements for how drinks taste and look also continue to increase over time.</p>
-</div></details>
-</div></details>
-</div>
-</article></div>
-</section>
-
-<section class="section" id="change-log" aria-labelledby="change-log-heading">
-<div class="section-heading"><span class="section-number">Project Updates</span><h2 id="change-log-heading">Change Log</h2></div>
-<article class="card wide change-log-card">
-<div class="change-log-top">
-<div><strong>Client demo</strong><br>Friday the 20th · 12:00 PM · Zoom with the owner</div>
-<span class="pill">Sidoh Cafe</span>
-</div>
-<div class="change-log-grid">
-<div class="change-log-item">
-<h3>Presentation roles</h3>
-<ul><li><strong>Karen:</strong> Opening and updates</li><li><strong>Claire:</strong> Website demo</li><li><strong>John:</strong> Challenges</li><li><strong>Kevin:</strong> Next steps and Q&amp;A</li></ul>
-</div>
-<div class="change-log-item">
-<h3>What changed since the last review</h3>
-<p>We improved the menu design and survey presentation to make both clearer and easier to use. We also incorporated ADA accessibility ideas to help make the website easier for everyone to access.</p>
-</div>
-<div class="change-log-item">
-<h3>Demo walkthrough</h3>
-<ol><li>Home page</li><li>Menu</li><li>Survey</li><li>Feedback</li></ol>
-</div>
-<div class="change-log-item">
-<h3>Still in progress</h3>
-<p>The website is still a prototype, so text, pictures, and other design elements may change as we continue improving it.</p>
-</div>
-<div class="change-log-item highlight" style="grid-column:1/-1;">
-<h3>Client feedback</h3>
-<p>The client liked the website overall and appreciated that we considered customers from different backgrounds and accessibility needs.</p>
-</div>
-<div class="change-log-item" style="grid-column:1/-1;">
-<h3>Earlier client request</h3>
-<p>The client liked the homepage design and requested a survey of different generations to learn their favorite coffee drinks. The team approved the idea because survey results can help the coffee shop attract customers, update its menu, and promote popular coffee drinks.</p>
-</div>
-</div>
-</article>
-</section>
-
-<footer>Expresso Team · CIS 5040 - Human-Centered Design · Team Charter</footer>
-</main>
-
-<script>
-(() => {
-  const tabs = Array.from(document.querySelectorAll('#weekly-status-reports [role="tab"]'));
-  const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
-
-  function activate(index, moveFocus = false) {
-    tabs.forEach((tab, i) => {
-      const selected = i === index;
-      tab.setAttribute('aria-selected', String(selected));
-      tab.tabIndex = selected ? 0 : -1;
-      panels[i].hidden = !selected;
-    });
-    if (moveFocus) tabs[index].focus();
+@media (max-width: 820px) {
+  .persona-grid {
+    grid-template-columns: 1fr;
   }
+}
+   
+    .accent {
+      background: #F8E4E7;
+      border-color: transparent;
+    }
 
-  tabs.forEach((tab, index) => tab.addEventListener('click', () => activate(index)));
+    .closing {
+      margin: 22px 0 76px;
+      padding: clamp(34px, 7vw, 70px);
+      color: var(--ivory);
+      background: var(--burgundy-dark);
+      border-radius: 32px;
+    }
 
-  tabs.forEach((tab, index) => tab.addEventListener('keydown', event => {
-    let next = index;
-    if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
-    else if (event.key === 'ArrowLeft') next = (index + tabs.length - 1) % tabs.length;
-    else if (event.key === 'Home') next = 0;
-    else if (event.key === 'End') next = tabs.length - 1;
-    else return;
-    event.preventDefault();
-    activate(next, true);
-  }));
-})();
-</script>
+    .closing .eyebrow { color: var(--blush); }
+    .closing h2 { color: var(--ivory); }
+    .closing .grid { margin-top: 28px; }
+    .closing .card {
+      background: rgba(255,255,255,.07);
+      border-color: rgba(255,255,255,.14);
+      box-shadow: none;
+    }
+    .closing h3 { color: var(--blush); }
+    .closing p { color: var(--ivory); }
+
+    footer {
+      padding: 0 0 42px;
+      text-align: center;
+      color: var(--muted);
+      font-size: .85rem;
+    }
+
+    @media (max-width: 820px) {
+      .nav { padding: 12px 0; align-items: flex-start; }
+      .nav-links { display: none; }
+      .hero {
+        min-height: auto;
+        grid-template-columns: 1fr;
+        padding-top: 58px;
+      }
+      .coffee-mark { width: 190px; margin: 12px 0 0; }
+      .section-heading { grid-template-columns: 1fr; gap: 6px; }
+      .member-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 560px) {
+      main, .nav { width: min(100% - 24px, 1120px); }
+      .grid, .member-grid { grid-template-columns: 1fr; }
+      .card.wide { grid-column: auto; }
+      .hero { gap: 34px; }
+      .coffee-mark { width: 150px; }
+      .coffee-mark::after { font-size: 3rem; }
+      .card { padding: 22px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+        .charter-item {
+      border-top: 1px solid var(--border);
+    }
+
+    .charter-item summary {
+      padding: 16px 4px;
+      color: var(--burgundy);
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .charter-content {
+      padding: 0 4px 18px;
+    }
+
+    .charter-content p {
+      margin: 0 0 12px;
+    }
+    .process-map-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: white;
+}
+
+.process-map-image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.process-map-note {
+  margin-top: 12px !important;
+  color: var(--muted);
+  font-size: .9rem !important;
+}
+
+@media (max-width: 700px) {
+  .process-map-image {
+    width: 1100px;
+    max-width: none;
+  }
+}
+   .sidoh-project-card {
+  overflow: hidden;
+  padding: 0;
+}
+
+.sidoh-project-preview {
+  display: block;
+  overflow: hidden;
+  background: #f7f1e8;
+  border-bottom: 1px solid var(--border);
+}
+
+.sidoh-project-preview svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 220ms ease;
+}
+
+.sidoh-project-preview:hover svg,
+.sidoh-project-preview:focus-visible svg {
+  transform: scale(1.025);
+}
+
+.sidoh-project-copy {
+  padding: 26px 28px 30px;
+}
+
+.sidoh-project-copy p {
+  margin: 0 0 20px;
+  color: var(--muted);
+}
+
+.sidoh-open-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--burgundy);
+  color: var(--ivory);
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.sidoh-open-link:hover,
+.sidoh-open-link:focus-visible {
+  background: var(--burgundy-dark);
+  outline: 3px solid var(--blush);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidoh-project-preview svg {
+    transition: none;
+  }
+} 
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="#top">Expresso Team</a>
+      <div class="nav-links">
+        <a href="#top">Home</a>
+        <a href="#client-overview">Client Overview</a>
+        <a href="#goal-scope">Goal &amp; Scope</a>
+        <a href="#client-interview">Client Interview</a>
+        <a href="#process-map">Process Map</a>
+        <a href="#sidoh-personas">Sidoh Team Personas</a>
+        <a href="#prototype">Prototype</a>
+        <a href="#identity">Team Charter</a>
+        <a href="#weekly-status-reports">Weekly Status Reports</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="page-title">
+      <div>
+        <span class="eyebrow">CIS 5040 · Human-Centered Design</span>
+        <h1 id="page-title">Expresso<br>Team</h1>
+        <p class="hero-copy">
+          Expresso Team — a clear record of our shared purpose, communication,
+          working agreements, conflict resolution, and measures of success.
+        </p>
+        <div class="hero-meta">
+          <span class="pill">September 3, 2026</span>
+          <span class="pill">Coffee Shop Project</span>
+        </div>
+      </div>
+      <img class="coffee-mark" src="coffee-cup.jpg" alt="Latte art in a white coffee cup">
+    </section>
+
+    <section class="section" id="client-overview">
+  <div class="section-heading">
+    <span class="section-number">Client Overview</span>
+    <h2>Meet our client.</h2>
+  </div>
+
+  <div class="grid">
+    <article class="card wide">
+      <h3>Mark Garcia · Owner of Sidoh Cafe</h3>
+      <p>Mark is exploring opportunities for future growth. He uses research about local communities, demographics, nearby coffee shops, and customer preferences to understand where a new location could succeed.</p>
+
+      <h3 style="margin-top: 22px;">Community and marketing</h3>
+      <p>Sidoh Cafe has collaborated with local influencers and running club leaders, and Mark is open to more community partnerships. He is interested in promoting the business through both digital channels and traditional methods, and in highlighting local artists, vendors, and entrepreneurs.</p>
+    </article>
+  </div>
+</section>
+    <section class="section" id="goal-scope">
+  <div class="section-heading">
+    <span class="section-number">Goal &amp; Scope</span>
+    <h2>Project Goal and Scope.</h2>
+  </div>
+  <div class="grid">
+    <article class="card accent">
+      <h3>Goal</h3>
+      <p>Use demographic and community data to identify potential areas where a new coffee shop could be successful, while building community connections, developing partnerships, and using digital and traditional marketing to promote the business.</p>
+    </article>
+    <article class="card">
+      <h3>Out of Scope</h3>
+      <ul>
+        <li>Choosing the final location for Sidoh Cafe’s expansion.</li>
+        <li>Managing the business’s ongoing marketing or advertising after the project ends.</li>
+        <li>Running day-to-day coffee shop operations, such as inventory, stocking shelves, or handling customer transactions.</li>
+      </ul>
+    </article>
+  </div>
+</section>
+    <section class="section" id="client-interview">
+  <div class="section-heading">
+    <span class="section-number">Client Interview</span>
+    <h2>Client Interview: Key Insights</h2>
+  </div>
+
+  <div class="grid">
+    <article class="card wide">
+      <h3>September 19, 2026 · Mark Garcia, Owner of Sidoh Cafe</h3>
+      <p>Mark researches local demographics, nearby coffee shops, and customer preferences to find promising areas for future growth.</p>
+      <p style="margin-top: 16px;">He has partnered with local influencers and running club leaders, and is open to more community partnerships. He also wants to highlight local artists, vendors, and entrepreneurs, using both digital marketing and flyers to promote the cafe.</p>
+    </article>
+  </div>
+</section>
+ <section class="section" id="process-map">
+  <div class="section-heading">
+    <span class="section-number">Process Map</span>
+    <h2>Finding new coffee shops.</h2>
+  </div>
+
+  <div class="grid">
+    <article class="card wide">
+      <p class="process-map-note" style="margin: 0 0 18px !important;">
+        Our process for finding coffee shops in the Los Angeles area,
+        evaluating potential wholesale customers, reaching out, and recording
+        each result.
+      </p>
+
+      <div
+        class="process-map-scroll"
+        tabindex="0"
+        role="region"
+        aria-label="Process map. Scroll horizontally to view the full diagram."
+      >
+        <a href="process-map.jpg" target="_blank" rel="noopener">
+          <img class="process-map-image"
+            src="process-map.jpg"
+            alt="Process for researching coffee shops, collecting business information, evaluating potential customers, reaching out, following up, and recording each result."
+          >
+        </a>
+      </div>
+
+      <p class="process-map-note">
+        On a small screen, scroll sideways to see the full map. Select the map
+        to open the full-size image.
+      </p>
+    </article>
+  </div>
+</section>
+    
+    <section class="section" id="sidoh-personas">
+  <div class="section-heading">
+    <span class="section-number">Sidoh Cafe</span>
+    <h2>Sidoh Team Personas</h2>
+  </div>
+
+  <article class="card">
+    <h3>Meet the people behind the cafe.</h3>
+    <p>Three personas representing members of the Sidoh Cafe team.</p>
+
+    <div class="persona-grid">
+      <article class="persona-card">
+        <strong>Sandy</strong>
+        <span class="persona-role">Store Supervisor</span>
+
+        <p>Sandy oversees the store and its day-to-day operations.</p>
+
+        <h3>Role / Context</h3>
+        <p>She tracks inventory deliveries and checks that service and business operations keep running smoothly.</p>
+
+        <h3>Goals</h3>
+        <ul>
+          <li>Account for inventory truck deliveries.</li>
+          <li>Maintain service for customers and the business.</li>
+        </ul>
+
+        <h3>Frustrations</h3>
+        <ul>
+          <li>Deliveries arriving late or not arriving.</li>
+          <li>Equipment malfunctioning at a bad time.</li>
+          <li>Business slowing down.</li>
+        </ul>
+
+        <h3>What Success Looks Like</h3>
+        <p>Every station runs smoothly and customers are happy with the service they receive. Sandy checks on the service and business to help keep operations stable.</p>
+      </article>
+
+      <article class="persona-card">
+        <strong>Oscar</strong>
+        <span class="persona-role">Cashier</span>
+
+        <p>Oscar handles customer orders, payments, and the front counter.</p>
+
+        <h3>Role / Context</h3>
+        <p>He serves customers at the counter and communicates orders to coworkers.</p>
+
+        <h3>Goals</h3>
+        <ul>
+          <li>Take customer orders.</li>
+          <li>Provide customer service and handle payments.</li>
+          <li>Communicate orders to coworkers.</li>
+        </ul>
+
+        <h3>Frustrations</h3>
+        <ul>
+          <li>A customer may be having a bad day and not be in the mood to interact.</li>
+          <li>The payment system may stop working, leaving cash as the available payment option.</li>
+        </ul>
+
+        <h3>What Success Looks Like</h3>
+        <p>At the end of his shift, Oscar checks the register, restocks supplies, and cleans his station. He briefs the incoming cashier before finishing his shift.</p>
+      </article>
+
+      <article class="persona-card">
+        <strong>Becky</strong>
+        <span class="persona-role">Barista / Customer Service</span>
+
+        <p>Becky prepares and serves orders while helping customers.</p>
+
+        <h3>Role / Context</h3>
+        <p>She prepares orders, serves them to customers, and keeps her station stocked.</p>
+
+        <h3>Goals</h3>
+        <ul>
+          <li>Prepare and serve customer orders.</li>
+          <li>Restock supplies for her station.</li>
+          <li>Provide customer service.</li>
+        </ul>
+
+        <h3>Frustrations</h3>
+        <ul>
+          <li>Orders changing at the last minute.</li>
+          <li>Orders piling up.</li>
+        </ul>
+
+        <h3>What Success Looks Like</h3>
+        <p>Orders are served on time, and customers enjoy what they receive. At the end of her shift, Becky cleans her station, briefs the next barista, and heads home.</p>
+      </article>
+    </div>
+  </article>
+</section>
+
+    <section class="section" id="prototype">
+  <div class="section-heading">
+    <span class="section-number">Prototype</span>
+    <h2>Sidoh Café Website</h2>
+  </div>
+
+  <div class="grid">
+    <article class="card wide sidoh-project-card">
+      <a
+        class="sidoh-project-preview"
+        href="https://jhavard23-creator.github.io/sidoh-cafe/"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Open the Sidoh Café website"
+      >
+        <svg
+          viewBox="0 0 1200 560"
+          role="img"
+          aria-label="Preview of the Sidoh Café home page"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <rect width="1200" height="560" fill="#f7f1e8" />
+          <rect width="1200" height="66" fill="#211a1d" />
+
+          <text
+            x="44" y="43"
+            fill="#edc6ac"
+            font-family="Georgia, serif"
+            font-size="27"
+          >S</text>
+
+          <text
+            x="78" y="42"
+            fill="#fffdf9"
+            font-family="Georgia, serif"
+            font-size="23"
+          >Sidoh Café</text>
+
+          <g fill="#e5dcda" font-family="Arial, sans-serif" font-size="15">
+            <text x="650" y="40">Home</text>
+            <text x="730" y="40">Who We Are</text>
+            <text x="855" y="40">Our Mission</text>
+            <text x="980" y="40">Products</text>
+            <text x="1070" y="40">Survey</text>
+          </g>
+
+          <text
+            x="90" y="150"
+            fill="#6e3f54"
+            font-family="Arial, sans-serif"
+            font-size="14"
+          >A NEIGHBORHOOD CAFÉ FOR EVERY KIND OF DAY</text>
+
+          <text
+            x="86" y="247"
+            fill="#211a1d"
+            font-family="Georgia, serif"
+            font-size="76"
+          >Welcome to</text>
+
+          <text
+            x="86" y="332"
+            fill="#6e3f54"
+            font-family="Georgia, serif"
+            font-size="76"
+            font-style="italic"
+          >Sidoh Café.</text>
+
+          <text
+            x="90" y="390"
+            fill="#211a1d"
+            font-family="Georgia, serif"
+            font-size="27"
+          >Where coffee brings people together.</text>
+
+          <text
+            x="90" y="430"
+            fill="#766d6d"
+            font-family="Arial, sans-serif"
+            font-size="17"
+          >Come in for your favorite cup, stay for the conversation.</text>
+
+          <circle cx="880" cy="310" r="175" fill="#eddfd0" />
+
+          <path
+            d="M765 270 Q765 250 790 250 H970 Q995 250 995 275
+               L980 375 Q975 410 940 410 H820 Q785 410 780 375 Z"
+            fill="#fbf8f1"
+            stroke="#795a54"
+            stroke-width="6"
+          />
+
+          <path
+            d="M993 280 H1030 Q1070 280 1070 320 Q1070 360 995 355"
+            fill="none"
+            stroke="#795a54"
+            stroke-width="13"
+          />
+
+          <text
+            x="880" y="355"
+            text-anchor="middle"
+            fill="#6e3f54"
+            font-family="Georgia, serif"
+            font-size="82"
+          >♡</text>
+
+          <ellipse
+            cx="882" cy="430"
+            rx="190" ry="22"
+            fill="#e8d5c9"
+            stroke="#795a54"
+            stroke-width="7"
+          />
+
+          <rect y="536" width="1200" height="24" fill="#6e3f54" />
+        </svg>
+      </a>
+
+      <div class="sidoh-project-copy">
+        <h3>Explore the Sidoh Café website</h3>
+        <p>
+          Visit the café site to explore its story, mission, menu,
+          and a short customer survey.
+        </p>
+
+        <a
+          class="sidoh-open-link"
+          href="https://jhavard23-creator.github.io/sidoh-cafe/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Open Site <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </article>
+  </div>
+</section>
+
+   
+    <section class="section" id="identity">
+  <div class="section-heading">
+    <span class="section-number">Team Charter</span>
+    <h2>How we work together.</h2>
+  </div>
+
+  <div class="grid">
+    <article class="card wide">
+      <h3>01 · Team Identity</h3>
+      <h3>Meet the team.</h3>
+
+      <div class="member-grid">
+        <article class="member"><strong>Claire</strong></article>
+        <article class="member"><strong>John</strong></article>
+        <article class="member"><strong>Kevin</strong></article>
+        <article class="member"><strong>Karen</strong></article>
+      </div>
+
+      <details class="charter-item" id="shared-purpose">
+        <summary>02 · Shared Purpose</summary>
+        <div class="charter-content">
+          <h3>What success looks like</h3>
+          <p>Good teamwork and communication, a good outcome, providing good service to the coffee shop, and gaining experience for our future jobs.</p>
+        </div>
+      </details>
+
+      <details class="charter-item" id="communication">
+        <summary>03 · Communication</summary>
+        <div class="charter-content">
+          <h3>Platform</h3>
+          <p>Microsoft Teams and Messages, Discord.</p>
+          <h3>Response time</h3>
+          <p>10 hours max.</p>
+          <h3>Meetings</h3>
+          <p>Every Thursday before class.</p>
+        </div>
+      </details>
+
+      <details class="charter-item" id="decision-making">
+        <summary>04 · Decision-Making</summary>
+        <div class="charter-content">
+          <h3>How decisions are made</h3>
+          <p>All of us together will agree.</p>
+          <h3>How disagreements are handled</h3>
+          <p>We will communicate and talk to each other.</p>
+        </div>
+      </details>
+
+      <details class="charter-item" id="agreements">
+        <summary>05 · Working Agreements</summary>
+        <div class="charter-content">
+          <h3>Participation</h3>
+          <p>Everyone takes turns participating.</p>
+          <h3>Accountability</h3>
+          <p>We will have meetings to evaluate our progress.</p>
+          <h3>Deadlines</h3>
+          <p>We will schedule them and write them down.</p>
+        </div>
+      </details>
+
+      <details class="charter-item" id="conflict">
+        <summary>06 · Conflict Resolution</summary>
+        <div class="charter-content">
+          <h3>Unresponsive teammate</h3>
+          <p>We will talk to them first, then talk to the professor.</p>
+          <h3>How concerns are raised</h3>
+          <p>We will send a message asking for help.</p>
+          <h3>When to involve the instructor</h3>
+          <p>Once a teammate refuses to cooperate.</p>
+        </div>
+      </details>
+
+      <details class="charter-item" id="success">
+        <summary>07 · Success Metrics</summary>
+        <div class="charter-content">
+          <h3>What will make us proud</h3>
+          <p>We will be proud once we get a good grade and succeed with our project.</p>
+          <h3>Behaviors that define success</h3>
+          <p>Everyone is proud because they did their best.</p>
+        </div>
+      </details>
+    </article>
+  </div>
+</section>
+    
+    
+    <section class="section" id="weekly-status-reports" aria-labelledby="weekly-status-heading">
+      <div class="section-heading">
+        <span class="section-number">Week 9 · Through Week 14</span>
+        <h2 id="weekly-status-heading">Weekly Status Reports</h2>
+      </div>
+      <div class="grid">
+        <article class="card wide">
+          <h3>The Weekly Status Report</h3>
+          <div style="display: flex; flex-wrap: wrap; gap: 24px; margin: 8px 0 18px;">
+            <div style="flex: 0 1 44%; min-width: 230px; padding: 16px 26px; background: var(--ivory); border: 1px solid var(--border); border-radius: 16px;">
+              <p><strong style="color: var(--burgundy);">Reporting Period</strong><br>Week 10</p>
+            </div>
+            <div style="flex: 0 1 44%; min-width: 230px; padding: 16px 26px; background: var(--ivory); border: 1px solid var(--border); border-radius: 16px;">
+              <p><strong style="color: var(--burgundy);">Report Author</strong><br>Claire</p>
+            </div>
+          </div>
+          <details class="charter-item" open>
+            <summary>Week 9 · Team report</summary>
+            <div class="charter-content">
+              <p><strong>Project health:</strong> On track</p>
+              <details class="charter-item">
+                <summary>Project goal and executive summary</summary>
+                <div class="charter-content">
+                  <h3>Project goal</h3>
+                  <p>Use demographic and community data to analyze potential areas where a new coffee shop could be successful. Build community connections and develop new partnerships. Use digital marketing, such as a website and social media, and traditional marketing, such as a flyer, to promote the business.</p>
+                  <h3>Executive summary</h3>
+                  <p>The project is on track because we continue analyzing demographic and community data through surveys and interviews to identify promising areas for a new coffee shop. We are also developing the website, planning social media content, and creating a flyer to raise awareness of our client. After gathering enough customer responses and feedback, we will begin producing our marketing materials.</p>
+                </div>
+              </details>
+              <details class="charter-item">
+                <summary>Accomplishments this week</summary>
+                <div class="charter-content">
+                  <ul>
+                    <li>Surveyed local people for feedback and suggestions — Claire</li>
+                    <li>Developed the website — John</li>
+                    <li>Contacted the client with an update and gathered feedback — Karen</li>
+                    <li>Planned social media content — Kevin</li>
+                  </ul>
+                </div>
+              </details>
+              <details class="charter-item">
+                <summary>Plan for next week</summary>
+                <div class="charter-content">
+                  <ul>
+                    <li>Interview customers at other local coffee shops about their preferences — Karen</li>
+                    <li>Continue updating the survey questions — Claire</li>
+                    <li>Improve the website design and menu — John</li>
+                    <li>Draft a promotional flyer — Kevin</li>
+                  </ul>
+                </div>
+              </details>
+              <details class="charter-item">
+                <summary>Client interactions</summary>
+                <div class="charter-content">
+                  <p>We met virtually on Saturday to discuss the survey results, the first draft of our social media and website content, and the client’s expectations for finding new coffee bean customers, including locations and shipping fees.</p>
+                </div>
+              </details>
+              <details class="charter-item">
+                <summary>Issues, Risks &amp; Blockers</summary>
+                <div class="charter-content">
+                  <h3>Risks</h3>
+                  <p>Some local coffee shops are focusing on trendy drinks like matcha and juice instead of coffee. Others may already have long-term coffee bean suppliers that offer good delivery service and prices.</p>
+                  <h3>Blockers</h3>
+                  <p>None</p>
+                </div>
+              </details>
+              <details class="charter-item">
+                <summary>Design principles check-in</summary>
+                <div class="charter-content">
+                  <ol>
+                    <li><span style="color: var(--burgundy); font-weight: 800;">✓</span> Design meaningful systems</li>
+                    <li><span style="color: var(--burgundy); font-weight: 800;">✓</span> User-first design</li>
+                    <li><span style="color: var(--burgundy); font-weight: 800;">✓</span> Remember the why</li>
+                    <li><span style="color: var(--burgundy); font-weight: 800;">✓</span> Everything on the screen is intentional</li>
+                    <li><span style="color: var(--burgundy); font-weight: 800;">✓</span> Accessibility as a foundation</li>
+                    <li><span style="color: var(--burgundy); font-weight: 800;">✓</span> Look, presentation, and content</li>
+                    <li><span style="color: var(--burgundy); font-weight: 800;">✓</span> Consistency</li>
+                    <li><span style="color: var(--burgundy); font-weight: 800;">✓</span> Error prevention and recovery</li>
+                    <li><span style="color: var(--burgundy); font-weight: 800;">✓</span> Creative exploration</li>
+                  </ol>
+                </div>
+              </details>
+              <details class="charter-item">
+                <summary>Team reflection</summary>
+                <div class="charter-content">
+                  <p>We learned that to find a strong position in the market, we need to focus on what customers want and what benefits will help us stand out from competitors.</p>
+                </div>
+              </details>
+            </div>
+          </details>
+        </article>
+      </div>
+    </section>
+
+    <footer>
+      Expresso Team · CIS 5040 - Human-Centered Design · Team Charter
+    </footer>
+  </main>
 </body>
 </html>
+
+<div class="change-log-entry">
+  <h3>Change Log</h3>
+
+  <p><strong>What they asked for:</strong>
+    The client liked the homepage design and requested a survey
+    of different generations to learn their favorite coffee drinks.
+  </p>
+
+  <p><strong>Decision:</strong>
+    Approved—we are building it.
+  </p>
+
+  <p><strong>Why that decision:</strong>
+    The survey results can help the coffee shop attract customers,
+    update its menu, and promote popular coffee drinks.
+  </p>
+</div>
+<style>
+  #client-demo-agenda {
+    background: #efd1d5;
+    color: #56213f;
+    font-family: Georgia, "Times New Roman", serif;
+    padding: 40px;
+    border-radius: 12px;
+  }
+
+  #client-demo-agenda * {
+    box-sizing: border-box;
+  }
+
+  #client-demo-agenda h2 {
+    font-size: clamp(32px, 4.5vw, 56px);
+    margin: 0 0 10px;
+    line-height: 1.1;
+    color: #56213f;
+  }
+
+  #client-demo-agenda .agenda-subtitle {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 56px;
+    font-size: 22px;
+    color: #8b3b68;
+  }
+
+  #client-demo-agenda .agenda-duration {
+    font-size: 20px;
+    color: #806d79;
+    white-space: nowrap;
+  }
+
+  #client-demo-agenda .agenda-columns {
+    display: grid;
+    grid-template-columns: 35% 1fr;
+    gap: 60px;
+  }
+
+  #client-demo-agenda .goal-label {
+    font-size: 18px;
+    font-weight: bold;
+    color: #8b3b68;
+    margin: 0 0 20px;
+  }
+
+  #client-demo-agenda .goal-text {
+    font-size: 28px;
+    line-height: 1.25;
+    margin: 0;
+  }
+
+  #client-demo-agenda .rough-section {
+    margin-top: 90px;
+  }
+
+  #client-demo-agenda h3 {
+    font-size: 25px;
+    line-height: 1.2;
+    margin: 0 0 6px;
+    color: #56213f;
+  }
+
+  #client-demo-agenda .agenda-description {
+    font-size: 21px;
+    line-height: 1.3;
+    color: #806d79;
+    margin: 0;
+  }
+
+  #client-demo-agenda .agenda-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    counter-reset: agenda;
+  }
+
+  #client-demo-agenda .agenda-list li {
+    display: grid;
+    grid-template-columns: 50px 1fr;
+    gap: 20px;
+    margin: 0 0 22px;
+    counter-increment: agenda;
+  }
+
+  #client-demo-agenda .agenda-list li::before {
+    content: counter(agenda, decimal-leading-zero);
+    color: #8b3b68;
+    font-size: 26px;
+    font-weight: bold;
+    line-height: 1.2;
+  }
+
+  #client-demo-agenda .agenda-footer {
+    font-size: 21px;
+    font-weight: bold;
+    color: #8b3b68;
+    margin: 38px 0 0;
+  }
+
+  @media (max-width: 760px) {
+    #client-demo-agenda {
+      padding: 28px 20px;
+    }
+
+    #client-demo-agenda .agenda-subtitle {
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+
+    #client-demo-agenda .agenda-columns {
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+
+    #client-demo-agenda .rough-section {
+      margin-top: 28px;
+    }
+
+    #client-demo-agenda .agenda-list li {
+      grid-template-columns: 36px 1fr;
+      gap: 12px;
+    }
+  }
+</style>
+
+<section id="client-demo-agenda"
+         aria-labelledby="client-demo-heading">
+  <h2 id="client-demo-heading">Client demo agenda</h2>
+
+  <div class="agenda-subtitle">
+    <span>Sidoh Coffee</span>
+    <span class="agenda-duration">30 minutes</span>
+  </div>
+
+  <div class="agenda-columns">
+    <div>
+      <p class="goal-label">OUR PROJECT GOAL</p>
+
+      <p class="goal-text">
+        Help create a user-friendly website for Sidoh Coffee.
+      </p>
+
+      <div class="rough-section">
+        <h3>To be more specific</h3>
+        <p class="agenda-description">
+          We want feedback
+          to make the website easy for people from different
+          backgrounds and age groups to use.
+        </p>
+      </div>
+    </div>
+
+    <ol class="agenda-list">
+      <li>
+        <div>
+          <h3>Introduction</h3>
+          <p class="agenda-description">
+            Meet the team and the Sidoh Coffee client.
+          </p>
+        </div>
+      </li>
+
+      <li>
+        <div>
+          <h3>Team charter</h3>
+          <p class="agenda-description">
+            Review the charter site, goals, process map, and scope
+            of our work.
+          </p>
+        </div>
+      </li>
+
+      <li>
+        <div>
+          <h3>Prototype</h3>
+          <p class="agenda-description">
+            Take a first look at the website and share
+            reactions.
+          </p>
+        </div>
+      </li>
+
+      <li>
+        <div>
+          <h3>Survey and Menu Walkthrough</h3>
+          <p class="agenda-description">
+            Explore the coffee menu and survey about coffee
+            preferences across different age groups.
+          </p>
+        </div>
+      </li>
+
+      <li>
+        <div>
+          <h3>Feedback and comments</h3>
+          <p class="agenda-description">
+            Share suggestions about the design, ease of use,
+            menu, and survey.
+          </p>
+        </div>
+      </li>
+    </ol>
+  </div>
+
+</section>
