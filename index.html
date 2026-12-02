@@ -459,6 +459,151 @@
     transition: none;
   }
 } 
+
+    /* Weekly status report tabs */
+    .week-tabs { display:flex; flex-wrap:wrap; gap:12px; margin:10px 0 24px; }
+    .week-tab { padding:12px 24px; border:1px solid var(--border); border-radius:999px; background:var(--ivory); color:var(--burgundy); font-size:1rem; font-weight:800; cursor:pointer; transition:background .2s ease,color .2s ease; }
+    .week-tab:hover { background:var(--blush); }
+    .week-tab.active { background:var(--burgundy); color:var(--ivory); border-color:var(--burgundy); }
+    .week-panel { display:none; }
+    .week-panel.active { display:block; }
+    .week-report-meta { display:flex; flex-wrap:wrap; gap:18px; margin:8px 0 18px; }
+    .week-report-meta > div { flex:1 1 220px; padding:16px 22px; background:var(--ivory); border:1px solid var(--border); border-radius:16px; }
+    .week-report-meta p { margin:0; }
+    .check-mark { color:var(--burgundy); font-weight:800; }
+    .change-log-entry { margin:22px 0; padding:26px 28px; background:var(--ivory); border:1px solid var(--border); border-radius:var(--radius); }
+    .change-log-entry h3 { margin-bottom:14px; }
+    .change-log-entry p { margin:0 0 12px; }
+    .change-log-entry p:last-child { margin-bottom:0; }
+    @media (max-width:560px) { .week-tab { flex:1 1 100%; } }
+
+
+#client-demo-agenda {
+    background: #efd1d5;
+    color: #56213f;
+    font-family: Georgia, "Times New Roman", serif;
+    padding: 40px;
+    border-radius: 12px;
+  }
+
+  #client-demo-agenda * {
+    box-sizing: border-box;
+  }
+
+  #client-demo-agenda h2 {
+    font-size: clamp(32px, 4.5vw, 56px);
+    margin: 0 0 10px;
+    line-height: 1.1;
+    color: #56213f;
+  }
+
+  #client-demo-agenda .agenda-subtitle {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 56px;
+    font-size: 22px;
+    color: #8b3b68;
+  }
+
+  #client-demo-agenda .agenda-duration {
+    font-size: 20px;
+    color: #806d79;
+    white-space: nowrap;
+  }
+
+  #client-demo-agenda .agenda-columns {
+    display: grid;
+    grid-template-columns: 35% 1fr;
+    gap: 60px;
+  }
+
+  #client-demo-agenda .goal-label {
+    font-size: 18px;
+    font-weight: bold;
+    color: #8b3b68;
+    margin: 0 0 20px;
+  }
+
+  #client-demo-agenda .goal-text {
+    font-size: 28px;
+    line-height: 1.25;
+    margin: 0;
+  }
+
+  #client-demo-agenda .rough-section {
+    margin-top: 90px;
+  }
+
+  #client-demo-agenda h3 {
+    font-size: 25px;
+    line-height: 1.2;
+    margin: 0 0 6px;
+    color: #56213f;
+  }
+
+  #client-demo-agenda .agenda-description {
+    font-size: 21px;
+    line-height: 1.3;
+    color: #806d79;
+    margin: 0;
+  }
+
+  #client-demo-agenda .agenda-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    counter-reset: agenda;
+  }
+
+  #client-demo-agenda .agenda-list li {
+    display: grid;
+    grid-template-columns: 50px 1fr;
+    gap: 20px;
+    margin: 0 0 22px;
+    counter-increment: agenda;
+  }
+
+  #client-demo-agenda .agenda-list li::before {
+    content: counter(agenda, decimal-leading-zero);
+    color: #8b3b68;
+    font-size: 26px;
+    font-weight: bold;
+    line-height: 1.2;
+  }
+
+  #client-demo-agenda .agenda-footer {
+    font-size: 21px;
+    font-weight: bold;
+    color: #8b3b68;
+    margin: 38px 0 0;
+  }
+
+  @media (max-width: 760px) {
+    #client-demo-agenda {
+      padding: 28px 20px;
+    }
+
+    #client-demo-agenda .agenda-subtitle {
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+
+    #client-demo-agenda .agenda-columns {
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+
+    #client-demo-agenda .rough-section {
+      margin-top: 28px;
+    }
+
+    #client-demo-agenda .agenda-list li {
+      grid-template-columns: 36px 1fr;
+      gap: 12px;
+    }
+  }
+
   </style>
 </head>
 
@@ -903,22 +1048,26 @@
     
     <section class="section" id="weekly-status-reports" aria-labelledby="weekly-status-heading">
       <div class="section-heading">
-        <span class="section-number">Week 9 · Through Week 14</span>
+        <span class="section-number">Week 10 · Through Week 12</span>
         <h2 id="weekly-status-heading">Weekly Status Reports</h2>
       </div>
-      <div class="grid">
+
+      <div class="week-tabs" role="tablist" aria-label="Weekly status reports">
+        <button class="week-tab active" type="button" role="tab" aria-selected="true" aria-controls="week-10" onclick="showWeek('week-10', this)">Week 10</button>
+        <button class="week-tab" type="button" role="tab" aria-selected="false" aria-controls="week-11" onclick="showWeek('week-11', this)">Week 11</button>
+        <button class="week-tab" type="button" role="tab" aria-selected="false" aria-controls="week-12" onclick="showWeek('week-12', this)">Week 12</button>
+      </div>
+
+      <!-- WEEK 10: ORIGINAL REPORT RETAINED -->
+      <div class="week-panel active" id="week-10" role="tabpanel">
         <article class="card wide">
           <h3>The Weekly Status Report</h3>
-          <div style="display: flex; flex-wrap: wrap; gap: 24px; margin: 8px 0 18px;">
-            <div style="flex: 0 1 44%; min-width: 230px; padding: 16px 26px; background: var(--ivory); border: 1px solid var(--border); border-radius: 16px;">
-              <p><strong style="color: var(--burgundy);">Reporting Period</strong><br>Week 10</p>
-            </div>
-            <div style="flex: 0 1 44%; min-width: 230px; padding: 16px 26px; background: var(--ivory); border: 1px solid var(--border); border-radius: 16px;">
-              <p><strong style="color: var(--burgundy);">Report Author</strong><br>Claire</p>
-            </div>
+          <div class="week-report-meta">
+            <div><p><strong style="color: var(--burgundy);">Reporting Period</strong><br>Week 10</p></div>
+            <div><p><strong style="color: var(--burgundy);">Report Author</strong><br>Claire</p></div>
           </div>
           <details class="charter-item" open>
-            <summary>Week 9 · Team report</summary>
+            <summary>Week 10 · Team report</summary>
             <div class="charter-content">
               <p><strong>Project health:</strong> On track</p>
               <details class="charter-item">
@@ -932,62 +1081,167 @@
               </details>
               <details class="charter-item">
                 <summary>Accomplishments this week</summary>
-                <div class="charter-content">
-                  <ul>
-                    <li>Surveyed local people for feedback and suggestions — Claire</li>
-                    <li>Developed the website — John</li>
-                    <li>Contacted the client with an update and gathered feedback — Karen</li>
-                    <li>Planned social media content — Kevin</li>
-                  </ul>
-                </div>
+                <div class="charter-content"><ul>
+                  <li>Surveyed local people for feedback and suggestions — Claire</li>
+                  <li>Developed the website — John</li>
+                  <li>Contacted the client with an update and gathered feedback — Karen</li>
+                  <li>Planned social media content — Kevin</li>
+                </ul></div>
               </details>
               <details class="charter-item">
                 <summary>Plan for next week</summary>
-                <div class="charter-content">
-                  <ul>
-                    <li>Interview customers at other local coffee shops about their preferences — Karen</li>
-                    <li>Continue updating the survey questions — Claire</li>
-                    <li>Improve the website design and menu — John</li>
-                    <li>Draft a promotional flyer — Kevin</li>
-                  </ul>
-                </div>
+                <div class="charter-content"><ul>
+                  <li>Interview customers at other local coffee shops about their preferences — Karen</li>
+                  <li>Continue updating the survey questions — Claire</li>
+                  <li>Improve the website design and menu — John</li>
+                  <li>Draft a promotional flyer — Kevin</li>
+                </ul></div>
               </details>
               <details class="charter-item">
                 <summary>Client interactions</summary>
-                <div class="charter-content">
-                  <p>We met virtually on Saturday to discuss the survey results, the first draft of our social media and website content, and the client’s expectations for finding new coffee bean customers, including locations and shipping fees.</p>
-                </div>
+                <div class="charter-content"><p>We met virtually on Saturday to discuss the survey results, the first draft of our social media and website content, and the client's expectations for finding new coffee bean customers, including locations and shipping fees.</p></div>
               </details>
               <details class="charter-item">
                 <summary>Issues, Risks &amp; Blockers</summary>
                 <div class="charter-content">
                   <h3>Risks</h3>
                   <p>Some local coffee shops are focusing on trendy drinks like matcha and juice instead of coffee. Others may already have long-term coffee bean suppliers that offer good delivery service and prices.</p>
-                  <h3>Blockers</h3>
-                  <p>None</p>
+                  <h3>Blockers</h3><p>None</p>
                 </div>
               </details>
               <details class="charter-item">
                 <summary>Design principles check-in</summary>
+                <div class="charter-content"><ol>
+                  <li><span class="check-mark">✓</span> Design meaningful systems</li>
+                  <li><span class="check-mark">✓</span> User-first design</li>
+                  <li><span class="check-mark">✓</span> Remember the why</li>
+                  <li><span class="check-mark">✓</span> Everything on the screen is intentional</li>
+                  <li><span class="check-mark">✓</span> Accessibility as a foundation</li>
+                  <li><span class="check-mark">✓</span> Look, presentation, and content</li>
+                  <li><span class="check-mark">✓</span> Consistency</li>
+                  <li><span class="check-mark">✓</span> Error prevention and recovery</li>
+                  <li><span class="check-mark">✓</span> Creative exploration</li>
+                </ol></div>
+              </details>
+              <details class="charter-item">
+                <summary>Team reflection</summary>
+                <div class="charter-content"><p>We learned that to find a strong position in the market, we need to focus on what customers want and what benefits will help us stand out from competitors.</p></div>
+              </details>
+            </div>
+          </details>
+        </article>
+      </div>
+
+      <!-- WEEK 11: NEW WEBSITE PROTOTYPE AND CLIENT APPROVAL -->
+      <div class="week-panel" id="week-11" role="tabpanel" hidden>
+        <article class="card wide">
+          <h3>The Weekly Status Report</h3>
+          <div class="week-report-meta">
+            <div><p><strong style="color: var(--burgundy);">Reporting Period</strong><br>Week 11</p></div>
+            <div><p><strong style="color: var(--burgundy);">Report Author</strong><br>John</p></div>
+          </div>
+          <details class="charter-item" open>
+            <summary>Week 11 · Team report</summary>
+            <div class="charter-content">
+              <p><strong>Project health:</strong> On track</p>
+              <details class="charter-item">
+                <summary>Project goal and executive summary</summary>
                 <div class="charter-content">
-                  <ol>
-                    <li><span style="color: var(--burgundy); font-weight: 800;">✓</span> Design meaningful systems</li>
-                    <li><span style="color: var(--burgundy); font-weight: 800;">✓</span> User-first design</li>
-                    <li><span style="color: var(--burgundy); font-weight: 800;">✓</span> Remember the why</li>
-                    <li><span style="color: var(--burgundy); font-weight: 800;">✓</span> Everything on the screen is intentional</li>
-                    <li><span style="color: var(--burgundy); font-weight: 800;">✓</span> Accessibility as a foundation</li>
-                    <li><span style="color: var(--burgundy); font-weight: 800;">✓</span> Look, presentation, and content</li>
-                    <li><span style="color: var(--burgundy); font-weight: 800;">✓</span> Consistency</li>
-                    <li><span style="color: var(--burgundy); font-weight: 800;">✓</span> Error prevention and recovery</li>
-                    <li><span style="color: var(--burgundy); font-weight: 800;">✓</span> Creative exploration</li>
-                  </ol>
+                  <h3>Project goal</h3>
+                  <p>Develop a user-friendly website for Sidoh Cafe that introduces the business, presents its products, and helps connect with potential customers.</p>
+                  <h3>Executive summary</h3>
+                  <p>This week, we created a new website prototype with an attractive homepage design to introduce Sidoh Cafe and its identity. The first version of the website gave us a starting point for presenting the business online. The client liked the homepage design and requested a survey to learn about favorite coffee drinks among different generations.</p>
+                </div>
+              </details>
+              <details class="charter-item">
+                <summary>Accomplishments this week</summary>
+                <div class="charter-content"><ul>
+                  <li>Created a new website prototype with an attractive homepage design for Sidoh Cafe — John</li>
+                  <li>Presented the first website prototype to the client and received positive feedback on the homepage — Team</li>
+                  <li>Discussed the client's request for a survey about favorite coffee drinks across different generations — Team</li>
+                </ul></div>
+              </details>
+              <details class="charter-item">
+                <summary>Plan for next week</summary>
+                <div class="charter-content"><ul>
+                  <li>Continue improving the website prototype and its content — John</li>
+                  <li>Add more useful information about coffee beans and Family Friend Coffee — John</li>
+                  <li>Continue developing the survey about coffee drink preferences across different generations — Team</li>
+                  <li>Use client feedback to guide the next improvements — Team</li>
+                </ul></div>
+              </details>
+              <details class="charter-item">
+                <summary>Client interactions</summary>
+                <div class="charter-content"><p>The client reviewed our new website prototype and liked the homepage design. The client also requested a survey of different generations to learn about their favorite coffee drinks. The team approved the idea because the results could help the coffee shop attract customers, update its menu, and promote popular drinks.</p></div>
+              </details>
+              <details class="charter-item">
+                <summary>Issues, Risks &amp; Blockers</summary>
+                <div class="charter-content">
+                  <h3>Risks</h3><p>The survey needs to reach people from different generations so that the results provide a useful range of customer preferences.</p>
+                  <h3>Blockers</h3><p>None reported.</p>
                 </div>
               </details>
               <details class="charter-item">
                 <summary>Team reflection</summary>
+                <div class="charter-content"><p>We learned that client feedback is important when developing a website. The client's positive response helped confirm that the homepage design was moving in the right direction. The survey request also gave us a way to learn more about what different customers want.</p></div>
+              </details>
+            </div>
+          </details>
+        </article>
+      </div>
+
+      <!-- WEEK 12: IMPROVED WEBSITE AND SURVEY DEVELOPMENT -->
+      <div class="week-panel" id="week-12" role="tabpanel" hidden>
+        <article class="card wide">
+          <h3>The Weekly Status Report</h3>
+          <div class="week-report-meta">
+            <div><p><strong style="color: var(--burgundy);">Reporting Period</strong><br>Week 12</p></div>
+            <div><p><strong style="color: var(--burgundy);">Report Author</strong><br>John</p></div>
+          </div>
+          <details class="charter-item" open>
+            <summary>Week 12 · Team report</summary>
+            <div class="charter-content">
+              <p><strong>Project health:</strong> On track</p>
+              <details class="charter-item">
+                <summary>Project goal and executive summary</summary>
                 <div class="charter-content">
-                  <p>We learned that to find a strong position in the market, we need to focus on what customers want and what benefits will help us stand out from competitors.</p>
+                  <h3>Project goal</h3>
+                  <p>Continue developing a user-friendly website for Sidoh Cafe that introduces the business, provides relevant product information, and helps connect with potential customers.</p>
+                  <h3>Executive summary</h3>
+                  <p>This week, we improved and further developed the website prototype based on our project goals and client feedback. We added more relevant information about coffee beans and Family Friend Coffee to better explain the products and their value to potential customers. We also continued developing the customer survey requested by the client to learn about favorite coffee drinks across different generations.</p>
                 </div>
+              </details>
+              <details class="charter-item">
+                <summary>Accomplishments this week</summary>
+                <div class="charter-content"><ul>
+                  <li>Improved and further developed the website prototype — John</li>
+                  <li>Added more relevant information about coffee beans and Family Friend Coffee — John</li>
+                  <li>Continued developing the customer survey about favorite coffee drinks across different generations — Team</li>
+                  <li>Used the client's feedback to guide improvements to the website and project direction — Team</li>
+                </ul></div>
+              </details>
+              <details class="charter-item">
+                <summary>Plan for next week</summary>
+                <div class="charter-content"><ul>
+                  <li>Continue refining the website content and presentation — John</li>
+                  <li>Continue working on the survey and gathering customer feedback — Team</li>
+                  <li>Review the website and survey to identify any additional improvements — Team</li>
+                </ul></div>
+              </details>
+              <details class="charter-item">
+                <summary>Client interactions</summary>
+                <div class="charter-content"><p>The team used the client's earlier feedback to guide improvements to the website prototype. The client had requested a survey about favorite coffee drinks across different generations, so the team continued developing the survey to help understand customer preferences.</p></div>
+              </details>
+              <details class="charter-item">
+                <summary>Issues, Risks &amp; Blockers</summary>
+                <div class="charter-content">
+                  <h3>Risks</h3><p>The survey needs responses from different generations to provide useful information about customer preferences. The website also needs clear and relevant information that helps visitors understand the coffee products.</p>
+                  <h3>Blockers</h3><p>None reported.</p>
+                </div>
+              </details>
+              <details class="charter-item">
+                <summary>Team reflection</summary>
+                <div class="charter-content"><p>We learned that improving a website involves more than its appearance. Providing useful information about the coffee beans and products can help visitors better understand the business. Customer feedback can also help guide decisions about the menu and future promotions.</p></div>
               </details>
             </div>
           </details>
@@ -995,13 +1249,12 @@
       </div>
     </section>
 
-    <footer>
-      Expresso Team · CIS 5040 - Human-Centered Design · Team Charter
-    </footer>
-  </main>
-</body>
-</html>
-
+    <section class="section" id="change-log" aria-labelledby="change-log-heading">
+      <div class="section-heading">
+        <span class="section-number">Project Update</span>
+        <h2 id="change-log-heading">Change Log</h2>
+      </div>
+      <div class="grid"><article class="card wide">
 <div class="change-log-entry">
   <h3>Change Log</h3>
 
@@ -1019,134 +1272,15 @@
     update its menu, and promote popular coffee drinks.
   </p>
 </div>
-<style>
-  #client-demo-agenda {
-    background: #efd1d5;
-    color: #56213f;
-    font-family: Georgia, "Times New Roman", serif;
-    padding: 40px;
-    border-radius: 12px;
-  }
+      </article></div>
+    </section>
 
-  #client-demo-agenda * {
-    box-sizing: border-box;
-  }
-
-  #client-demo-agenda h2 {
-    font-size: clamp(32px, 4.5vw, 56px);
-    margin: 0 0 10px;
-    line-height: 1.1;
-    color: #56213f;
-  }
-
-  #client-demo-agenda .agenda-subtitle {
-    display: flex;
-    justify-content: space-between;
-    gap: 20px;
-    margin-bottom: 56px;
-    font-size: 22px;
-    color: #8b3b68;
-  }
-
-  #client-demo-agenda .agenda-duration {
-    font-size: 20px;
-    color: #806d79;
-    white-space: nowrap;
-  }
-
-  #client-demo-agenda .agenda-columns {
-    display: grid;
-    grid-template-columns: 35% 1fr;
-    gap: 60px;
-  }
-
-  #client-demo-agenda .goal-label {
-    font-size: 18px;
-    font-weight: bold;
-    color: #8b3b68;
-    margin: 0 0 20px;
-  }
-
-  #client-demo-agenda .goal-text {
-    font-size: 28px;
-    line-height: 1.25;
-    margin: 0;
-  }
-
-  #client-demo-agenda .rough-section {
-    margin-top: 90px;
-  }
-
-  #client-demo-agenda h3 {
-    font-size: 25px;
-    line-height: 1.2;
-    margin: 0 0 6px;
-    color: #56213f;
-  }
-
-  #client-demo-agenda .agenda-description {
-    font-size: 21px;
-    line-height: 1.3;
-    color: #806d79;
-    margin: 0;
-  }
-
-  #client-demo-agenda .agenda-list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    counter-reset: agenda;
-  }
-
-  #client-demo-agenda .agenda-list li {
-    display: grid;
-    grid-template-columns: 50px 1fr;
-    gap: 20px;
-    margin: 0 0 22px;
-    counter-increment: agenda;
-  }
-
-  #client-demo-agenda .agenda-list li::before {
-    content: counter(agenda, decimal-leading-zero);
-    color: #8b3b68;
-    font-size: 26px;
-    font-weight: bold;
-    line-height: 1.2;
-  }
-
-  #client-demo-agenda .agenda-footer {
-    font-size: 21px;
-    font-weight: bold;
-    color: #8b3b68;
-    margin: 38px 0 0;
-  }
-
-  @media (max-width: 760px) {
-    #client-demo-agenda {
-      padding: 28px 20px;
-    }
-
-    #client-demo-agenda .agenda-subtitle {
-      flex-wrap: wrap;
-      margin-bottom: 32px;
-    }
-
-    #client-demo-agenda .agenda-columns {
-      grid-template-columns: 1fr;
-      gap: 36px;
-    }
-
-    #client-demo-agenda .rough-section {
-      margin-top: 28px;
-    }
-
-    #client-demo-agenda .agenda-list li {
-      grid-template-columns: 36px 1fr;
-      gap: 12px;
-    }
-  }
-</style>
-
+    <section class="section" aria-label="Client demo agenda">
+      <div class="section-heading">
+        <span class="section-number">Client Meeting</span>
+        <h2>Client Demo Agenda</h2>
+      </div>
+      <div class="card wide">
 <section id="client-demo-agenda"
          aria-labelledby="client-demo-heading">
   <h2 id="client-demo-heading">Client demo agenda</h2>
@@ -1227,3 +1361,33 @@
   </div>
 
 </section>
+      </div>
+    </section>
+
+    <footer>
+      Expresso Team · CIS 5040 - Human-Centered Design · Team Charter
+    </footer>
+  </main>
+
+<script>
+function showWeek(weekId, button) {
+  document.querySelectorAll('.week-panel').forEach(panel => {
+    panel.classList.remove('active');
+    panel.hidden = true;
+  });
+  document.querySelectorAll('.week-tab').forEach(tab => {
+    tab.classList.remove('active');
+    tab.setAttribute('aria-selected', 'false');
+  });
+  const selectedPanel = document.getElementById(weekId);
+  if (selectedPanel) {
+    selectedPanel.classList.add('active');
+    selectedPanel.hidden = false;
+  }
+  button.classList.add('active');
+  button.setAttribute('aria-selected', 'true');
+}
+</script>
+
+</body>
+</html>
