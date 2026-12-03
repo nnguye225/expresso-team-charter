@@ -475,6 +475,24 @@
     .change-log-entry h3 { margin-bottom:14px; }
     .change-log-entry p { margin:0 0 12px; }
     .change-log-entry p:last-child { margin-bottom:0; }
+    .change-log-scroll {
+      max-height: 380px;
+      overflow-y: auto;
+      padding: 4px 14px 4px 4px;
+      scroll-behavior: smooth;
+    }
+    .change-log-scroll .change-log-entry {
+      margin: 12px 0 22px;
+    }
+    .change-log-scroll::-webkit-scrollbar { width: 9px; }
+    .change-log-scroll::-webkit-scrollbar-thumb {
+      background: var(--burgundy);
+      border-radius: 10px;
+    }
+    .change-log-scroll:focus-visible {
+      outline: 3px solid var(--blush);
+      outline-offset: 3px;
+    }
     @media (max-width:560px) { .week-tab { flex:1 1 100%; } }
 
 
@@ -1477,25 +1495,45 @@
         <span class="section-number">Project Update</span>
         <h2 id="change-log-heading">Change Log</h2>
       </div>
-      <div class="grid"><article class="card wide">
-<div class="change-log-entry">
-  <h3>Change Log</h3>
+      <div class="grid">
+        <article class="card wide">
+          <div class="change-log-scroll" tabindex="0" role="region"
+               aria-label="Change log. Scroll down to view older updates.">
 
-  <p><strong>What they asked for:</strong>
-    The client liked the homepage design and requested a survey
-    of different generations to learn their favorite coffee drinks.
-  </p>
+            <div class="change-log-entry">
+              <h3>Latest Update · After the Second Demo</h3>
+              <p><strong>What changed:</strong>
+                We continued improving the website prototype, menu information,
+                and survey content based on the project feedback.
+              </p>
+              <p><strong>What testing told us:</strong>
+                Testing gave us a chance to check how easy the website and survey
+                are to follow and helped us identify areas for further improvement.
+              </p>
+              <p><strong>Decision:</strong>
+                We will continue refining the prototype and survey using feedback
+                from the client and the community.
+              </p>
+            </div>
 
-  <p><strong>Decision:</strong>
-    Approved—we are building it.
-  </p>
+            <div class="change-log-entry">
+              <h3>Previous Update</h3>
+              <p><strong>What they asked for:</strong>
+                The client liked the homepage design and requested a survey
+                of different generations to learn their favorite coffee drinks.
+              </p>
+              <p><strong>Decision:</strong>
+                Approved—we are building it.
+              </p>
+              <p><strong>Why that decision:</strong>
+                The survey results can help the coffee shop attract customers,
+                update its menu, and promote popular coffee drinks.
+              </p>
+            </div>
 
-  <p><strong>Why that decision:</strong>
-    The survey results can help the coffee shop attract customers,
-    update its menu, and promote popular coffee drinks.
-  </p>
-</div>
-      </article></div>
+          </div>
+        </article>
+      </div>
     </section>
 
     <section class="section" aria-label="Client demo agenda">
