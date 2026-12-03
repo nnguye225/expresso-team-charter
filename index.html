@@ -604,6 +604,59 @@
     }
   }
 
+
+    /* Test case template */
+    .test-table-scroll {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: var(--paper);
+    }
+    .test-case-table {
+      width: 100%;
+      min-width: 1050px;
+      border-collapse: collapse;
+      font-size: .9rem;
+    }
+    .test-case-table th {
+      padding: 15px 12px;
+      background: var(--burgundy);
+      color: var(--ivory);
+      text-align: left;
+      font-size: .78rem;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+    .test-case-table td {
+      padding: 13px 12px;
+      border-top: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    .test-case-table tbody tr:nth-child(even) {
+      background: var(--blush-light);
+    }
+    .test-case-table td:first-child {
+      text-align: center;
+      font-weight: 800;
+      color: var(--burgundy);
+      white-space: nowrap;
+    }
+    .test-case-table select {
+      width: 100%;
+      min-width: 125px;
+      padding: 9px 10px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: white;
+      color: var(--ink);
+      font: inherit;
+    }
+    .test-case-note {
+      margin: 14px 0 0;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
   </style>
 </head>
 
@@ -620,6 +673,7 @@
         <a href="#sidoh-personas">Sidoh Team Personas</a>
         <a href="#prototype">Prototype</a>
         <a href="#identity">Team Charter</a>
+        <a href="#test-cases">Test Cases</a>
         <a href="#weekly-status-reports">Weekly Status Reports</a>
       </div>
     </nav>
@@ -1046,6 +1100,101 @@
 </section>
     
     
+
+    <section class="section" id="test-cases" aria-labelledby="test-cases-heading">
+      <div class="section-heading">
+        <span class="section-number">Website Testing</span>
+        <h2 id="test-cases-heading">Test Case Template</h2>
+      </div>
+
+      <article class="card wide">
+        <h3>Website test cases</h3>
+        <p>Use this table to record the steps you test on the Sidoh Café website, what you expect to happen, and whether each test passes or fails. Select a status from the Pass / Fail column.</p>
+
+        <div class="test-table-scroll" role="region" tabindex="0" aria-label="Test case table. Scroll horizontally on smaller screens to view all columns.">
+          <table class="test-case-table">
+            <thead>
+              <tr>
+                <th scope="col">#</th>
+                <th scope="col">Screen</th>
+                <th scope="col">Test Scenario</th>
+                <th scope="col">Expected Result</th>
+                <th scope="col">Pass / Fail</th>
+                <th scope="col">Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1 *</td>
+                <td>Test case 1 - Screen *</td>
+                <td>Test case 1 - Test scenario *</td>
+                <td>Test case 1 - Expected result *</td>
+                <td><select aria-label="Test case 1 result"><option>Not run yet</option><option>Pass</option><option>Fail</option></select></td>
+                <td>Test case 1 - Notes</td>
+              </tr>
+              <tr>
+                <td>2 *</td>
+                <td>Test case 2 - Screen *</td>
+                <td>Test case 2 - Test scenario *</td>
+                <td>Test case 2 - Expected result *</td>
+                <td><select aria-label="Test case 2 result"><option>Not run yet</option><option>Pass</option><option>Fail</option></select></td>
+                <td>Test case 2 - Notes</td>
+              </tr>
+              <tr>
+                <td>3 *</td>
+                <td>Test case 3 - Screen *</td>
+                <td>Test case 3 - Test scenario *</td>
+                <td>Test case 3 - Expected result *</td>
+                <td><select aria-label="Test case 3 result"><option>Not run yet</option><option>Pass</option><option>Fail</option></select></td>
+                <td>Test case 3 - Notes</td>
+              </tr>
+              <tr>
+                <td>4</td>
+                <td>Test case 4 - Screen</td>
+                <td>Test case 4 - Test scenario</td>
+                <td>Test case 4 - Expected result</td>
+                <td><select aria-label="Test case 4 result"><option>Not run yet</option><option>Pass</option><option>Fail</option></select></td>
+                <td>Test case 4 - Notes</td>
+              </tr>
+              <tr>
+                <td>5</td>
+                <td>Test case 5 - Screen</td>
+                <td>Test case 5 - Test scenario</td>
+                <td>Test case 5 - Expected result</td>
+                <td><select aria-label="Test case 5 result"><option>Not run yet</option><option>Pass</option><option>Fail</option></select></td>
+                <td>Test case 5 - Notes</td>
+              </tr>
+              <tr>
+                <td>6</td>
+                <td>Test case 6 - Screen</td>
+                <td>Test case 6 - Test scenario</td>
+                <td>Test case 6 - Expected result</td>
+                <td><select aria-label="Test case 6 result"><option>Not run yet</option><option>Pass</option><option>Fail</option></select></td>
+                <td>Test case 6 - Notes</td>
+              </tr>
+              <tr>
+                <td>7</td>
+                <td>Test case 7 - Screen</td>
+                <td>Test case 7 - Test scenario</td>
+                <td>Test case 7 - Expected result</td>
+                <td><select aria-label="Test case 7 result"><option>Not run yet</option><option>Pass</option><option>Fail</option></select></td>
+                <td>Test case 7 - Notes</td>
+              </tr>
+              <tr>
+                <td>8</td>
+                <td>Test case 8 - Screen</td>
+                <td>Test case 8 - Test scenario</td>
+                <td>Test case 8 - Expected result</td>
+                <td><select aria-label="Test case 8 result"><option>Not run yet</option><option>Pass</option><option>Fail</option></select></td>
+                <td>Test case 8 - Notes</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="test-case-note">The first three test cases are marked with an asterisk (*) in the template. On smaller screens, scroll horizontally to see all six columns.</p>
+      </article>
+    </section>
+
     <section class="section" id="weekly-status-reports" aria-labelledby="weekly-status-heading">
       <div class="section-heading">
         <span class="section-number">Week 10 · Through Week 12</span>
