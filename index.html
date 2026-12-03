@@ -614,23 +614,27 @@
     }
     .test-case-table {
       width: 100%;
-      min-width: 1050px;
+      min-width: 1450px;
+      table-layout: fixed;
       border-collapse: collapse;
-      font-size: .9rem;
+      font-size: .92rem;
     }
     .test-case-table th {
-      padding: 15px 12px;
-      background: var(--burgundy);
-      color: var(--ivory);
+      padding: 16px 14px;
+      background: #D9B8BE;
+      color: #4F3038;
       text-align: left;
-      font-size: .78rem;
+      font-size: .8rem;
       letter-spacing: .04em;
       text-transform: uppercase;
     }
     .test-case-table td {
-      padding: 13px 12px;
+      padding: 15px 14px;
       border-top: 1px solid var(--border);
-      vertical-align: middle;
+      vertical-align: top;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      line-height: 1.55;
     }
     .test-case-table tbody tr:nth-child(even) {
       background: var(--blush-light);
@@ -651,10 +655,32 @@
       color: var(--ink);
       font: inherit;
     }
+    .test-case-table textarea {
+      display: block;
+      width: 100%;
+      min-height: 118px;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      color: var(--ink);
+      font: inherit;
+      line-height: 1.45;
+      resize: vertical;
+    }
+    .test-case-table col.number { width: 5%; }
+    .test-case-table col.screen { width: 14%; }
+    .test-case-table col.scenario { width: 22%; }
+    .test-case-table col.expected { width: 23%; }
+    .test-case-table col.result { width: 13%; }
+    .test-case-table col.notes { width: 23%; }
     .test-case-note {
       margin: 14px 0 0;
       color: var(--muted);
       font-size: .9rem;
+    }
+    @media (max-width: 700px) {
+      .test-case-table { min-width: 1450px; }
     }
 
   </style>
@@ -1113,6 +1139,14 @@
 
         <div class="test-table-scroll" role="region" tabindex="0" aria-label="Test case table. Scroll horizontally on smaller screens to view all columns.">
           <table class="test-case-table">
+            <colgroup>
+              <col class="number">
+              <col class="screen">
+              <col class="scenario">
+              <col class="expected">
+              <col class="result">
+              <col class="notes">
+            </colgroup>
             <thead>
               <tr>
                 <th scope="col">#</th>
@@ -1126,72 +1160,72 @@
             <tbody>
               <tr>
                 <td>1 *</td>
-                <td>Test case 1 - Screen *</td>
-                <td>Test case 1 - Test scenario *</td>
-                <td>Test case 1 - Expected result *</td>
-                <td><select aria-label="Test case 1 result"><option>Not run yet</option><option>Pass</option><option>Fail</option></select></td>
-                <td>Test case 1 - Notes</td>
+                <td>Survey form</td>
+                <td>A first time scenario of a client recommending other coffee shops</td>
+                <td>A confirmation of a client accomplishing providing clients</td>
+                <td><select aria-label="Test case 1 result"><option>Not run yet</option><option selected>Fail</option><option>Pass</option></select></td>
+                <td>We decided to make it shorter</td>
               </tr>
               <tr>
                 <td>2 *</td>
-                <td>Test case 2 - Screen *</td>
-                <td>Test case 2 - Test scenario *</td>
-                <td>Test case 2 - Expected result *</td>
+                <td>Homepage</td>
+                <td>Open the webpage and check whether the homepage displays correctly</td>
+                <td>Homepage is clear and displays correct the name, branding, logo, and navigation</td>
                 <td><select aria-label="Test case 2 result"><option>Not run yet</option><option>Pass</option><option>Fail</option></select></td>
-                <td>Test case 2 - Notes</td>
+                <td>Design is successful and accurate</td>
               </tr>
               <tr>
                 <td>3 *</td>
-                <td>Test case 3 - Screen *</td>
-                <td>Test case 3 - Test scenario *</td>
-                <td>Test case 3 - Expected result *</td>
-                <td><select aria-label="Test case 3 result"><option>Not run yet</option><option>Pass</option><option>Fail</option></select></td>
-                <td>Test case 3 - Notes</td>
+                <td>Menu</td>
+                <td>Navigate to the menu of coffee shop and review the options</td>
+                <td>Menu displays drink names properly with descriptions. The newest website lets customers customize the drinks</td>
+                <td><select aria-label="Test case 3 result"><option>Not run yet</option><option selected>Pass</option><option>Fail</option></select></td>
+                <td>Information should be easy to understand and clear</td>
               </tr>
               <tr>
                 <td>4</td>
-                <td>Test case 4 - Screen</td>
-                <td>Test case 4 - Test scenario</td>
-                <td>Test case 4 - Expected result</td>
-                <td><select aria-label="Test case 4 result"><option>Not run yet</option><option>Pass</option><option>Fail</option></select></td>
-                <td>Test case 4 - Notes</td>
+                <td><textarea aria-label="Test case 4 screen" placeholder="Enter screen name"></textarea></td>
+                <td><textarea aria-label="Test case 4 scenario" placeholder="Describe the test scenario"></textarea></td>
+                <td><textarea aria-label="Test case 4 expected result" placeholder="Describe the expected result"></textarea></td>
+                <td><select aria-label="Test case 4 result"><option selected>Not run yet</option><option>Pass</option><option>Fail</option></select></td>
+                <td><textarea aria-label="Test case 4 notes" placeholder="Add notes"></textarea></td>
               </tr>
               <tr>
                 <td>5</td>
-                <td>Test case 5 - Screen</td>
-                <td>Test case 5 - Test scenario</td>
-                <td>Test case 5 - Expected result</td>
-                <td><select aria-label="Test case 5 result"><option>Not run yet</option><option>Pass</option><option>Fail</option></select></td>
-                <td>Test case 5 - Notes</td>
+                <td><textarea aria-label="Test case 5 screen" placeholder="Enter screen name"></textarea></td>
+                <td><textarea aria-label="Test case 5 scenario" placeholder="Describe the test scenario"></textarea></td>
+                <td><textarea aria-label="Test case 5 expected result" placeholder="Describe the expected result"></textarea></td>
+                <td><select aria-label="Test case 5 result"><option selected>Not run yet</option><option>Pass</option><option>Fail</option></select></td>
+                <td><textarea aria-label="Test case 5 notes" placeholder="Add notes"></textarea></td>
               </tr>
               <tr>
                 <td>6</td>
-                <td>Test case 6 - Screen</td>
-                <td>Test case 6 - Test scenario</td>
-                <td>Test case 6 - Expected result</td>
-                <td><select aria-label="Test case 6 result"><option>Not run yet</option><option>Pass</option><option>Fail</option></select></td>
-                <td>Test case 6 - Notes</td>
+                <td><textarea aria-label="Test case 6 screen" placeholder="Enter screen name"></textarea></td>
+                <td><textarea aria-label="Test case 6 scenario" placeholder="Describe the test scenario"></textarea></td>
+                <td><textarea aria-label="Test case 6 expected result" placeholder="Describe the expected result"></textarea></td>
+                <td><select aria-label="Test case 6 result"><option selected>Not run yet</option><option>Pass</option><option>Fail</option></select></td>
+                <td><textarea aria-label="Test case 6 notes" placeholder="Add notes"></textarea></td>
               </tr>
               <tr>
                 <td>7</td>
-                <td>Test case 7 - Screen</td>
-                <td>Test case 7 - Test scenario</td>
-                <td>Test case 7 - Expected result</td>
-                <td><select aria-label="Test case 7 result"><option>Not run yet</option><option>Pass</option><option>Fail</option></select></td>
-                <td>Test case 7 - Notes</td>
+                <td><textarea aria-label="Test case 7 screen" placeholder="Enter screen name"></textarea></td>
+                <td><textarea aria-label="Test case 7 scenario" placeholder="Describe the test scenario"></textarea></td>
+                <td><textarea aria-label="Test case 7 expected result" placeholder="Describe the expected result"></textarea></td>
+                <td><select aria-label="Test case 7 result"><option selected>Not run yet</option><option>Pass</option><option>Fail</option></select></td>
+                <td><textarea aria-label="Test case 7 notes" placeholder="Add notes"></textarea></td>
               </tr>
               <tr>
                 <td>8</td>
-                <td>Test case 8 - Screen</td>
-                <td>Test case 8 - Test scenario</td>
-                <td>Test case 8 - Expected result</td>
-                <td><select aria-label="Test case 8 result"><option>Not run yet</option><option>Pass</option><option>Fail</option></select></td>
-                <td>Test case 8 - Notes</td>
+                <td><textarea aria-label="Test case 8 screen" placeholder="Enter screen name"></textarea></td>
+                <td><textarea aria-label="Test case 8 scenario" placeholder="Describe the test scenario"></textarea></td>
+                <td><textarea aria-label="Test case 8 expected result" placeholder="Describe the expected result"></textarea></td>
+                <td><select aria-label="Test case 8 result"><option selected>Not run yet</option><option>Pass</option><option>Fail</option></select></td>
+                <td><textarea aria-label="Test case 8 notes" placeholder="Add notes"></textarea></td>
               </tr>
             </tbody>
           </table>
         </div>
-        <p class="test-case-note">The first three test cases are marked with an asterisk (*) in the template. On smaller screens, scroll horizontally to see all six columns.</p>
+        <p class="test-case-note">The first three test cases are marked with an asterisk (*). Rows 4–8 have larger writing boxes you can click into and expand as needed. On smaller screens, scroll horizontally to see all six columns.</p>
       </article>
     </section>
 
