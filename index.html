@@ -1256,15 +1256,15 @@
       </div>
 
       <div class="week-tabs" role="tablist" aria-label="Weekly status reports">
-        <button class="week-tab active" type="button" role="tab" aria-selected="true" aria-controls="week-10" onclick="showWeek('week-10', this)">Week 10</button>
+        <button class="week-tab" type="button" role="tab" aria-selected="false" aria-controls="week-10" onclick="showWeek('week-10', this)">Week 10</button>
         <button class="week-tab" type="button" role="tab" aria-selected="false" aria-controls="week-11" onclick="showWeek('week-11', this)">Week 11</button>
         <button class="week-tab" type="button" role="tab" aria-selected="false" aria-controls="week-12" onclick="showWeek('week-12', this)">Week 12</button>
         <button class="week-tab" type="button" role="tab" aria-selected="false" aria-controls="week-13" onclick="showWeek('week-13', this)">Week 13</button>
-        <button class="week-tab" type="button" role="tab" aria-selected="false" aria-controls="week-14" onclick="showWeek('week-14', this)">Week 14</button>
+        <button class="week-tab active" type="button" role="tab" aria-selected="true" aria-controls="week-14" onclick="showWeek('week-14', this)">Week 14</button>
       </div>
 
       <!-- WEEK 10: ORIGINAL REPORT RETAINED -->
-      <div class="week-panel active" id="week-10" role="tabpanel">
+      <div class="week-panel" id="week-10" role="tabpanel" hidden>
         <article class="card wide">
           <h3>The Weekly Status Report</h3>
           <div class="week-report-meta">
@@ -1570,7 +1570,7 @@
       </div>
 
       <!-- WEEK 14: PROTOTYPE IMPROVEMENTS AND FINAL VERSION -->
-      <div class="week-panel" id="week-14" role="tabpanel" hidden>
+      <div class="week-panel active" id="week-14" role="tabpanel">
         <article class="card wide">
           <h3>The Weekly Status Report</h3>
           <div class="week-report-meta">
@@ -1825,6 +1825,15 @@ function showWeek(weekId, button) {
   button.classList.add('active');
   button.setAttribute('aria-selected', 'true');
 }
+
+// Start with the newest weekly report selected and the newest Change Log entry visible.
+document.addEventListener('DOMContentLoaded', () => {
+  const week14Tab = document.querySelector('.week-tab[aria-controls="week-14"]');
+  if (week14Tab) showWeek('week-14', week14Tab);
+
+  const changeLog = document.querySelector('.change-log-scroll');
+  if (changeLog) changeLog.scrollTop = 0;
+});
 </script>
 
 </body>
